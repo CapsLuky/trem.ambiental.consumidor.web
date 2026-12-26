@@ -1,13 +1,13 @@
-<div class="heading"><h1>Meu perfil</h1><a routerLink="/login/trocar-senha">Alterar senha</a></div>
-<nz-spin [nzSpinning]="bloquearTela" [nzDelay]="200" [nzSize]="'large'" [nzTip]="'Aguarde...'">
+<div class="heading">@if (firstAccess) { <ta-language /> }<h1>{{ i18n.t('Meu perfil') }}</h1><a routerLink="/login/trocar-senha">{{ i18n.t('Alterar senha') }}</a></div>
+<nz-spin [nzSpinning]="bloquearTela" [nzDelay]="200" [nzSize]="'large'" [nzTip]="i18n.t('Aguarde...')">
   <section>
 
     <nz-steps [nzCurrent]="passoAtual">
       @if (passoAtual > -1) {
-        <nz-step [nzTitle]="titleDadosPessoais"></nz-step>
-        <nz-step [nzTitle]="titleDetalhe"></nz-step>
-        <nz-step [nzTitle]="titleEndereco"></nz-step>
-        <nz-step [nzTitle]="titleConferir"></nz-step >
+        <nz-step [nzTitle]="i18n.t(titleDadosPessoais)"></nz-step>
+        <nz-step [nzTitle]="i18n.t(titleDetalhe)"></nz-step>
+        <nz-step [nzTitle]="i18n.t(titleEndereco)"></nz-step>
+        <nz-step [nzTitle]="i18n.t(titleConferir)"></nz-step >
       }
     </nz-steps>
 
@@ -15,11 +15,9 @@
 
       @if (passoAtual === -1) {
         <div class="boas-vindas">
-          <img max-width="200px" src="../../../../../assets/img/primeiro-cadastro.svg">
+          <img alt="" max-width="200px" src="../../../../../assets/img/primeiro-cadastro.svg">
           <p>
-            Olá, como é sua primeira vez aqui
-            vamos concluir seu cadastro,
-            é rapidinho
+            {{ i18n.t('Olá, como é sua primeira vez aqui vamos concluir seu cadastro, é rapidinho') }}
           </p>
         </div>
       }
@@ -29,10 +27,10 @@
         @if (passoAtual == 0) {
           <div>
             <nz-form-item>
-              <nz-form-label>Nome completo</nz-form-label>
-              <nz-form-control nzHasFeedback nzErrorTip="O nome é obrigatório">
+              <nz-form-label>{{ i18n.t('Nome completo') }}</nz-form-label>
+              <nz-form-control nzHasFeedback nzErrorTip="{{ i18n.t('O nome é obrigatório') }}">
                 <input nz-input
-                  placeholder="Escreva seu nome"
+                  placeholder="{{ i18n.t('Escreva seu nome') }}"
                   #nome="ngModel"
                   name="nome"
                   [(ngModel)]="usuario.nome"
@@ -40,8 +38,8 @@
               </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-              <nz-form-label>E-mail</nz-form-label>
-              <nz-form-control nzHasFeedback nzErrorTip="O Email é obrigatório">
+              <nz-form-label>{{ i18n.t('E-mail') }}</nz-form-label>
+              <nz-form-control nzHasFeedback nzErrorTip="{{ i18n.t('O Email é obrigatório') }}">
                 <input type="email"
                   email
                   name="email"
@@ -49,7 +47,7 @@
                   #email="ngModel"
                   [(ngModel)]="usuario.email"
                   nz-input
-                  placeholder="email@exemplo.com" />
+                  placeholder="{{ i18n.t('email@exemplo.com') }}" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -58,10 +56,10 @@
         @if (passoAtual == 1) {
           <div>
             <nz-form-item>
-              <nz-form-label>Apelido</nz-form-label>
-              <nz-form-control nzHasFeedback nzErrorTip="O apelido é obrigatório">
+              <nz-form-label>{{ i18n.t('Apelido') }}</nz-form-label>
+              <nz-form-control nzHasFeedback nzErrorTip="{{ i18n.t('O apelido é obrigatório') }}">
                 <input nz-input
-                  placeholder="Escreva seu apelido ou repita seu nome"
+                  placeholder="{{ i18n.t('Escreva seu apelido ou repita seu nome') }}"
                   #apelido="ngModel"
                   name="apelido"
                   [(ngModel)]="usuario.apelido"
@@ -69,11 +67,11 @@
               </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-              <nz-form-label>Idade</nz-form-label>
-              <nz-form-control [nzValidateStatus]="idadeValida" nzHasFeedback nzErrorTip="A idade é obrigatório">
+              <nz-form-label>{{ i18n.t('Idade') }}</nz-form-label>
+              <nz-form-control [nzValidateStatus]="idadeValida" nzHasFeedback nzErrorTip="{{ i18n.t('A idade é obrigatório') }}">
                 <nz-input-number
                   (ngModelChange)="onIdadeSelecionada()"
-                  [nzPlaceHolder]="'Informe sua idade'"
+                  [nzPlaceHolder]="i18n.t('Informe sua idade')"
                   #idade="ngModel"
                   name="idade"
                   [nzMin]="6" [nzMax]="99" [nzStep]="1"
@@ -83,17 +81,17 @@
               </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-              <nz-form-label nzFor="gender">Gênero</nz-form-label>
-              <nz-form-control [nzValidateStatus]="generoValido" nzHasFeedback nzErrorTip="O gênero é obrigatório">
+              <nz-form-label nzFor="gender">{{ i18n.t('Gênero') }}</nz-form-label>
+              <nz-form-control [nzValidateStatus]="generoValido" nzHasFeedback nzErrorTip="{{ i18n.t('O gênero é obrigatório') }}">
                 <nz-select nzId="gender"
                   (ngModelChange)="onGeneroSelecionado($event)"
                   nzShowSearch
-                  nzPlaceHolder="Selecione seu gênero"
+                  nzPlaceHolder="{{ i18n.t('Selecione seu gênero') }}"
                   #idGenero="ngModel"
                   name="idGenero"
                   [(ngModel)]="usuario.idGenero">
                   @for (item of generoList; track item) {
-                    <nz-option [nzValue]="item.id" [nzLabel]="item.genero"></nz-option>
+                    <nz-option [nzValue]="item.id" [nzLabel]="i18n.t(item.genero)"></nz-option>
                   }
                 </nz-select>
               </nz-form-control>
@@ -104,11 +102,11 @@
         @if (passoAtual == 2) {
           <div>
             <nz-form-item>
-              <nz-form-label>CEP</nz-form-label>
-              <nz-form-control nzHasFeedback nzErrorTip="O CEP é obrigatório">
+              <nz-form-label>{{ i18n.t('CEP') }}</nz-form-label>
+              <nz-form-control nzHasFeedback nzErrorTip="{{ i18n.t('O CEP é obrigatório') }}">
                 <input nz-input
                   mask="00000-000"
-                  placeholder="Escreva o CEP"
+                  placeholder="{{ i18n.t('Escreva o CEP') }}"
                   #cep="ngModel"
                   name="cep"
                   [(ngModel)]="endereco.cep"
@@ -116,10 +114,10 @@
               </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-              <nz-form-label>Condomínio</nz-form-label>
-              <nz-form-control [nzValidateStatus]="condominioValido" nzHasFeedback nzErrorTip="O condomínio é obrigatório">
+              <nz-form-label>{{ i18n.t('Condomínio') }}</nz-form-label>
+              <nz-form-control [nzValidateStatus]="condominioValido" nzHasFeedback nzErrorTip="{{ i18n.t('O condomínio é obrigatório') }}">
                 <input nz-input
-                  placeholder="Escreva seu condomínio"
+                  placeholder="{{ i18n.t('Escreva seu condomínio') }}"
                   #condominio="ngModel"
                   name="condominio"
                   [(ngModel)]="endereco.condominio"
@@ -139,33 +137,33 @@
       }
 
       @if (passoAtual == 3) {
-        <h3 class="titulo-conferir">Vamos conferir</h3>
+        <h3 class="titulo-conferir">{{ i18n.t('Vamos conferir') }}</h3>
       }
       @if (passoAtual == 3) {
         <div style="display: flex; justify-content: space-around;">
           <div>
             <nz-form-item>
-              <nz-form-label>Nome</nz-form-label>
+              <nz-form-label>{{ i18n.t('Nome') }}</nz-form-label>
               <nz-form-control>
                 <p><strong>{{usuario.nome}}</strong></p>
               </nz-form-control>
             </nz-form-item>
             <div style="display: flex; align-items: center;">
               <nz-form-item style="margin-right: 15px;">
-                <nz-form-label>Apelido</nz-form-label>
+                <nz-form-label>{{ i18n.t('Apelido') }}</nz-form-label>
                 <nz-form-control>
                   <p><strong>{{usuario.apelido}}</strong></p>
                 </nz-form-control>
               </nz-form-item>
               <nz-form-item>
-                <nz-form-label>Idade</nz-form-label>
+                <nz-form-label>{{ i18n.t('Idade') }}</nz-form-label>
                 <nz-form-control>
                   <p><strong>{{usuario.idade}}</strong></p>
                 </nz-form-control>
               </nz-form-item>
             </div>
             <nz-form-item>
-              <nz-form-label>Email</nz-form-label>
+              <nz-form-label>{{ i18n.t('Email') }}</nz-form-label>
               <nz-form-control>
                 <p><strong>{{usuario.email}}</strong></p>
               </nz-form-control>
@@ -173,19 +171,19 @@
           </div>
           <div>
             <nz-form-item>
-              <nz-form-label nzFor="gender">Gênero</nz-form-label>
+              <nz-form-label nzFor="gender">{{ i18n.t('Gênero') }}</nz-form-label>
               <nz-form-control>
-                <p><strong>{{usuario.genero}}</strong></p>
+                <p><strong>{{ i18n.t(usuario.genero) }}</strong></p>
               </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-              <nz-form-label>CEP</nz-form-label>
+              <nz-form-label>{{ i18n.t('CEP') }}</nz-form-label>
               <nz-form-control>
                 <p><strong>{{endereco.cep}}</strong></p>
               </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-              <nz-form-label>Condomínio</nz-form-label>
+              <nz-form-label>{{ i18n.t('Condomínio') }}</nz-form-label>
               <nz-form-control>
                 <p><strong>{{endereco.condominio}}</strong></p>
               </nz-form-control>
@@ -202,19 +200,19 @@
   <div class="steps-action">
     @if (passoAtual != -1) {
       <button nz-button nzType="default" (click)="onBtnVoltar()" [disabled]="passoAtual <= 0">
-        <span>Voltar</span>
+        <span>{{ i18n.t('Voltar') }}</span>
       </button>
     }
 
     @if (passoAtual < 3) {
       <button nz-button nzType="default" (click)="onBtnProximo()">
-        <span>Próximo</span>
+        <span>{{ i18n.t('Próximo') }}</span>
       </button>
     }
 
     @if (passoAtual === 3) {
       <button nz-button nzType="primary" (click)="onBtnConfirmar()" [nzLoading]="processando">
-        <span>Confirmar</span>
+        <span>{{ i18n.t('Confirmar') }}</span>
       </button>
     }
   </div>

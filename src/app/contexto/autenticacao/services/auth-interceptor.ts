@@ -1,3 +1,4 @@
+import { Language } from 'src/app/language';
 import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { Injectable, NgModule } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -7,10 +8,11 @@ import { TokenService } from './token.service';
 @Injectable()
 export class HttpsRequestInterceptor  implements HttpInterceptor {
 
-  constructor(private readonly _tokenService: TokenService){}
+  constructor(private language: Language, private readonly _tokenService: TokenService){}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
+    if (req.url.startsWith('/api/')) req = req.clone({ setHeaders: {'Accept-Language': this.language.region} });
     const token = this._tokenService.buscarToken();
 
     if (token && req.url.startsWith('/api/')) {

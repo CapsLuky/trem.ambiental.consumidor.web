@@ -1,3 +1,4 @@
+import { LanguageSelector } from 'src/app/language';
 import { CanDeactivateGuard } from './../../../common/services/can-deactivate-guard.service';
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
@@ -25,7 +26,7 @@ import { CpfPipe } from './../../../common/helper/cpf.pipe';
     DadosPessoaisComponent,
     CpfPipe
   ],
-  imports: [
+  imports: [LanguageSelector,
     CommonModule,
     FormsModule,
     RouterModule.forChild(DadosPessoaisRoutes),

@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { TokenService } from '../../../autenticacao/services/token.service';
@@ -8,6 +9,7 @@ import { TokenService } from '../../../autenticacao/services/token.service';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class InicioComponent {
+  readonly i18n = useLanguage('common');
   router = inject(Router);
   token = inject(TokenService);
   user = this.token.buscarTokenModel();
@@ -23,15 +25,15 @@ export class InicioComponent {
   links =
     this.role === 4
       ? [
-          ['Início', '/home', 'House'],
+          ['Início do portal', '/home', 'House'],
           ['Histórico', '/reciclado', 'History'],
-          ['Perfil', '/cadastro/dados-pessoais', 'UserRound'],
+          ['Perfil pessoal', '/cadastro/dados-pessoais', 'UserRound'],
         ]
       : [
-          ['Início', '/home', 'House'],
+          ['Início do portal', '/home', 'House'],
           ['Recompensas', '/loja/prateleira', 'Gift'],
           ['Meu impacto', '/impacto', 'Leaf'],
           ['Pedidos', '/loja/pedido', 'ClipboardList'],
-          ['Perfil', '/cadastro/dados-pessoais', 'UserRound'],
+          ['Perfil pessoal', '/cadastro/dados-pessoais', 'UserRound'],
         ];
 }

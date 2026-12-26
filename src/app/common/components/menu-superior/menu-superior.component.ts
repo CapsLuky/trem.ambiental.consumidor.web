@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Subject, Subscription } from 'rxjs';
 import { MenuLateralService } from 'src/app/contexto/inicio/services/menu-lateral.service';
 import { Router } from '@angular/router';
@@ -14,6 +15,7 @@ import { takeUntil } from 'rxjs/operators';
     standalone: false
 })
 export class MenuSuperiorComponent implements OnDestroy {
+  readonly i18n = useLanguage('common');
   public usuarioLogado: string;
   @Input() menuLateralFechadoInput = false;
   @Output() menuLateralAbertoClick = new EventEmitter<boolean>();

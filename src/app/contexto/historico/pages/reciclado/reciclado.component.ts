@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { PesagemHistoricoFiltroModule } from './../../models/PesagemHistoricoFiltro.module';
 import { IPesagemHistorico } from './../../models/IPesagemHistorico';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
@@ -17,13 +18,14 @@ import { RecicladoService } from '../../services/reciclado.service';
     standalone: false
 })
 export class RecicladoComponent implements OnInit, OnDestroy {
+  readonly i18n = useLanguage('collections', () => this.filtrarHistoricoPesagem());
 
   private _destroySubscribes$ = new Subject<void>();
 
   public pesagemHistoricoLista: IPesagemHistorico[] = [];
   public tabelaLoad: boolean = false;
-  public dataInicio = new Date();
-  public dataFim = new Date();
+  public dataInicio = this.i18n.saoPauloNow();
+  public dataFim = this.i18n.saoPauloNow();
   public pesagemHistoricoFiltro!: PesagemHistoricoFiltroModule;
   public peso = 0;
 
@@ -60,7 +62,7 @@ export class RecicladoComponent implements OnInit, OnDestroy {
               this._notificao.create(result.messages[0].tipo, result.messages[0].titulo, result.messages[0].mensagem);
           }
           else {
-            this._notificao.error('ERRO', 'Tivemos um problema ao buscar os pontos', {nzDuration: 0});
+            this._notificao.error(this.i18n.t('ERRO'), this.i18n.t('Tivemos um problema ao buscar os pontos'), {nzDuration: 0});
           }
         }
       );
@@ -75,7 +77,7 @@ export class RecicladoComponent implements OnInit, OnDestroy {
       .subscribe(
         (resp) => {
           if(!resp.success){
-            this._notificao.error('ERRO', 'Tivemos um problema ao buscar os dados', {nzDuration: 0});
+            this._notificao.error(this.i18n.t('ERRO'), this.i18n.t('Tivemos um problema ao buscar os dados'), {nzDuration: 0});
           }
           else {
             this.pesagemHistoricoLista = resp.payload;

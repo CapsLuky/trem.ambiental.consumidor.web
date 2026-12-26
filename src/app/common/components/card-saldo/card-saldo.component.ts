@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { Subject } from 'rxjs';
@@ -16,6 +17,7 @@ import { TokenService } from 'src/app/contexto/autenticacao/services/token.servi
     standalone: false
 })
 export class CardSaldoComponent implements OnInit, OnDestroy {
+  readonly i18n = useLanguage('common');
 
   public pontos = 0;
   public idUsuario = 0;
@@ -50,7 +52,7 @@ export class CardSaldoComponent implements OnInit, OnDestroy {
         if (result.messages.length > 0)
               this._notificao.create(result.messages[0].tipo, result.messages[0].titulo, result.messages[0].mensagem);
       } else {
-        this._notificao.error('ERRO', result.errors[0].mensagem, {nzDuration: 0});
+        this._notificao.error(this.i18n.t('ERRO'), result.errors[0].mensagem, {nzDuration: 0});
       }
     });
   }

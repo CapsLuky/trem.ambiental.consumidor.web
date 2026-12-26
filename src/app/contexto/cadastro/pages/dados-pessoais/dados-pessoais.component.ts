@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { AfterViewInit, Component, OnInit, ViewChild, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -26,6 +27,7 @@ import { GeneroModel } from '../../models/Genero.model';
     standalone: false
 })
 export class DadosPessoaisComponent implements OnInit, OnDestroy, AfterViewInit {
+  readonly i18n = useLanguage('participants');
 
   public passoAtual = -1;
   public conteudo = 'Dados Pessoais';
@@ -40,6 +42,7 @@ export class DadosPessoaisComponent implements OnInit, OnDestroy, AfterViewInit 
   public titleEndereco="Endereço";
   public titleConferir="Conferir";
 
+  get firstAccess() { return this._router.url.startsWith('/primeiro-cadastro'); }
   @ViewChild('cadastroForm') cadastroForm!: NgForm;
 
   public generoList: Array<GeneroModel> = [
@@ -86,7 +89,7 @@ export class DadosPessoaisComponent implements OnInit, OnDestroy, AfterViewInit 
         this.endereco = this._dadosAtuais;
       }
       else {
-        this._notificao.error('ERRO', result.errors[0].mensagem, {nzDuration: 0} );
+        this._notificao.error(this.i18n.t('ERRO'), result.errors[0].mensagem, {nzDuration: 0} );
       }
     });
   }
@@ -132,23 +135,23 @@ export class DadosPessoaisComponent implements OnInit, OnDestroy, AfterViewInit 
         if(resp[0].success){
           sucesso[0] = true;
         } else{
-          this._notificao.error('ERRO', resp[0].errors[0].mensagem, {nzDuration: 0});
+          this._notificao.error(this.i18n.t('ERRO'), resp[0].errors[0].mensagem, {nzDuration: 0});
         }
 
         if(resp[1].success){
           sucesso[1] = true;
         } else {
-          this._notificao.error('ERRO', resp[1].errors[0].mensagem, {nzDuration: 0});
+          this._notificao.error(this.i18n.t('ERRO'), resp[1].errors[0].mensagem, {nzDuration: 0});
         }
 
         if(resp[2].success){
           sucesso[2] = true;
         } else {
-          this._notificao.error('ERRO', resp[2].errors[0].mensagem, {nzDuration: 0});
+          this._notificao.error(this.i18n.t('ERRO'), resp[2].errors[0].mensagem, {nzDuration: 0});
         }
 
         if (sucesso[0] && sucesso[1] && sucesso[2]) {
-          this._notificao.success('Sucesso', 'Dados atualizados');
+          this._notificao.success(this.i18n.t('Sucesso'), this.i18n.t('Dados atualizados'));
 
           this.redirecionarParaHome();
         }

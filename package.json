@@ -24,6 +24,7 @@
     "@ctrl/tinycolor": "^3.6.1",
     "@fontsource-variable/inter": "^6.0.0",
     "@fontsource-variable/manrope": "^6.0.0",
+    "@jsverse/transloco": "8.4.1",
     "echarts": "^6.1.0",
     "lucide": "^1.96.0",
     "moment": "^2.29.1",

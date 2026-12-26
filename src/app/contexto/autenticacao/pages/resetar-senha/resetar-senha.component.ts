@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgForm } from '@angular/forms';
@@ -17,6 +18,7 @@ import { TrocaSenhaModel } from '../../models/troca-senha.model';
     standalone: false
 })
 export class ResetarSenhaComponent implements OnInit, OnDestroy {
+  readonly i18n = useLanguage('authentication');
 
   public resetarSenhaModel = new ResetarSenhaFormModel('','');
   public alertaConfirmarSenha = 'Confirme a senha nova';

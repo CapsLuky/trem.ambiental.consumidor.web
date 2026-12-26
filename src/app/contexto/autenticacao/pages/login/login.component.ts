@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { EMPTY } from 'rxjs';
 import { NgForm } from '@angular/forms';
 import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
@@ -17,6 +18,7 @@ import { UsuarioOutputModel } from '../../models/usuarioOutput.model';
   standalone: false,
 })
 export class LoginComponent implements OnInit, OnDestroy {
+  readonly i18n = useLanguage('authentication');
   public usuario: UsuarioOutputModel = new UsuarioOutputModel('', '');
   public processando = false;
   public mensagemError!: string;
@@ -57,7 +59,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       .pipe(
         concatMap((resultLogin) => {
           if (!resultLogin.success) {
-            this.mensagemError = resultLogin.errors[0].mensagem;
+            this.mensagemError = this.i18n.notification(resultLogin.errors[0]);
             this.processando = false;
             return EMPTY;
           }
@@ -75,7 +77,7 @@ export class LoginComponent implements OnInit, OnDestroy {
             this.router.navigate(['/primeiro-cadastro/dados-pessoais']);
           }
         } else {
-          this.mensagemError = resultPrimeiroCadastro.errors[0].mensagem;
+          this.mensagemError = this.i18n.notification(resultPrimeiroCadastro.errors[0]);
           this.processando = false;
         }
       });

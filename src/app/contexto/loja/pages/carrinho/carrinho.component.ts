@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { inject } from '@angular/core';
 import { ProgramApi, Goal } from 'src/app/program';
 import { Router } from '@angular/router';
@@ -20,6 +21,7 @@ import { PedidoItemModel } from '../../models/PedidoItem.model';
   standalone: false,
 })
 export class CarrinhoComponent implements OnInit, OnDestroy {
+  readonly i18n = useLanguage('orders', () => this.buscarCarrinho());
   private _timer = 0;
   public carrinho: ICarrinho = { idPedido: 0, idUsuario: 0, valorTotal: 0, validade: '', items: [] };
   public onBtnRemoverLoad = false;
@@ -50,7 +52,7 @@ export class CarrinhoComponent implements OnInit, OnDestroy {
     this.api
       .request<Goal>('Metas/atual')
       .then((g) => (this.saldo = g.saldo))
-      .catch(() => this._notificao.error('Erro', 'Saldo indisponível.'));
+      .catch(() => this._notificao.error(this.i18n.t('Erro'), this.i18n.t('Saldo indisponível.')));
     this.buscarCarrinho();
   }
 
@@ -81,7 +83,7 @@ export class CarrinhoComponent implements OnInit, OnDestroy {
               result.messages[0].mensagem,
             );
         } else {
-          this._notificao.error('ERRO', result.errors[0].mensagem, { nzDuration: 0 });
+          this._notificao.error(this.i18n.t('ERRO'), result.errors[0].mensagem, { nzDuration: 0 });
         }
       });
   }
@@ -103,9 +105,9 @@ export class CarrinhoComponent implements OnInit, OnDestroy {
         if (result.success) {
           this.confirmed = !!result.payload;
           if (!this.confirmed)
-            this._notificao.warning('Pedido não confirmado', 'Confira o saldo e o estoque.');
+            this._notificao.warning(this.i18n.t('Pedido não confirmado'), this.i18n.t('Confira o saldo e o estoque.'));
           if (result.payload)
-            this._notificao.success('Pedido confirmado', 'Consulte a entrega em Meus pedidos.');
+            this._notificao.success(this.i18n.t('Pedido confirmado'), this.i18n.t('Consulte a entrega em Meus pedidos.'));
           this.buscarCarrinho();
 
           if (result.messages.length > 0)
@@ -115,7 +117,7 @@ export class CarrinhoComponent implements OnInit, OnDestroy {
               result.messages[0].mensagem,
             );
         } else {
-          this._notificao.error('ERRO', result.errors[0].mensagem, { nzDuration: 0 });
+          this._notificao.error(this.i18n.t('ERRO'), result.errors[0].mensagem, { nzDuration: 0 });
         }
       });
   }
@@ -149,7 +151,7 @@ export class CarrinhoComponent implements OnInit, OnDestroy {
               result.messages[0].mensagem,
             );
         } else {
-          this._notificao.error('ERRO', result.errors[0].mensagem, { nzDuration: 0 });
+          this._notificao.error(this.i18n.t('ERRO'), result.errors[0].mensagem, { nzDuration: 0 });
         }
       });
   }
@@ -187,7 +189,7 @@ export class CarrinhoComponent implements OnInit, OnDestroy {
                 result.messages[0].mensagem,
               );
           } else {
-            this._notificao.error('ERRO', result.errors[0].mensagem, { nzDuration: 0 });
+            this._notificao.error(this.i18n.t('ERRO'), result.errors[0].mensagem, { nzDuration: 0 });
           }
         });
     }, 500);

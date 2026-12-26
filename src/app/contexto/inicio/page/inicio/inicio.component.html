@@ -2,14 +2,15 @@
   <img src="assets/marca.svg" alt="Trem Ambiental" width="187" />
   <nav>
     @for (l of links; track l[1]) {
-      <a [routerLink]="l[1]" routerLinkActive="selected"><i [attr.data-icon]="l[2]"></i>{{ l[0] }}</a>
+      <a [routerLink]="l[1]" routerLinkActive="selected"><i [attr.data-icon]="l[2]"></i>{{ i18n.t(l[0]) }}</a>
     }
   </nav>
   <div class="row">
     @if (role === 3) {
-      <a class="plain" routerLink="/loja/carrinho" aria-label="Carrinho"><i data-icon="ShoppingBag"></i></a>
+      <a class="plain" routerLink="/loja/carrinho" [attr.aria-label]="i18n.t('Carrinho')"><i data-icon="ShoppingBag"></i></a>
     }
-    <button class="plain" (click)="exit()" aria-label="Sair"><i data-icon="LogOut"></i></button>
+    <ta-language />
+      <button class="plain" (click)="exit()" [attr.aria-label]="i18n.t('Sair')"><i data-icon="LogOut"></i></button>
   </div>
 </header>
 <main class="wrap personal"><router-outlet /></main>

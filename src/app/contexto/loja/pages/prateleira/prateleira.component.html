@@ -1,6 +1,6 @@
 <div class="heading">
-  <h1>Recompensas</h1>
-  <a routerLink="/loja/carrinho" class="outline"><i data-icon="ShoppingBag"></i>Carrinho</a>
+  <h1>{{ i18n.t('Recompensas') }}</h1>
+  <a routerLink="/loja/carrinho" class="outline"><i data-icon="ShoppingBag"></i>{{ i18n.t('Carrinho') }}</a>
 </div>
 @if (message) {
   <p role="alert">{{ message }}</p>
@@ -11,14 +11,14 @@
       class="field"
       type="search"
       [(ngModel)]="term"
-      aria-label="Pesquisar produto"
-      placeholder="Pesquisar produto"
+      [attr.aria-label]="i18n.t('Pesquisar produto')"
+      placeholder="{{ i18n.t('Pesquisar produto') }}"
     />
-    <label><input type="checkbox" [(ngModel)]="only" /> Disponíveis com meus {{ g.saldo }} pontos</label>
-    <select class="field" aria-label="Ordenação" [(ngModel)]="sort">
-      <option [ngValue]="0">Destaques</option>
-      <option [ngValue]="1">Menos pontos</option>
-      <option [ngValue]="-1">Mais pontos</option>
+    <label><input type="checkbox" [(ngModel)]="only" /> {{ i18n.t('Disponíveis com meus') }} {{ i18n.points(g.saldo) }}</label>
+    <select class="field" [attr.aria-label]="i18n.t('Ordenação')" [(ngModel)]="sort">
+      <option [ngValue]="0">{{ i18n.t('Destaques') }}</option>
+      <option [ngValue]="1">{{ i18n.t('Menos pontos') }}</option>
+      <option [ngValue]="-1">{{ i18n.t('Mais pontos') }}</option>
     </select>
   </div>
   @if (selected; as p) {
@@ -30,15 +30,15 @@
         [src]="'/assets/foto-produtos/' + p.id + '.jpg'"
       />
       <div>
-        <button class="plain" (click)="selected = undefined">← Voltar ao catálogo</button>
+        <button class="plain" (click)="selected = undefined">{{ i18n.t('← Voltar ao catálogo') }}</button>
         <h2>{{ p.nome }}</h2>
-        <p>{{ p.descricao }} · {{ p.quantidadeEstoque }} em estoque</p>
+        <p>{{ p.descricao }} · {{ i18n.number(p.quantidadeEstoque) }} {{ i18n.t('em estoque') }}</p>
         <label
-          >Quantidade<input class="field" type="number" min="1" [max]="p.quantidadeEstoque" [(ngModel)]="qty"
+          >{{ i18n.t('Quantidade') }}<input class="field" type="number" min="1" [max]="p.quantidadeEstoque" [(ngModel)]="qty"
         /></label>
-        <strong class="metric">{{ p.valorPontos * qty }} pontos</strong>
+        <strong class="metric">{{ i18n.points(p.valorPontos * qty) }}</strong>
         @if (p.valorPontos * qty > g.saldo) {
-          <p>Faltam {{ p.valorPontos * qty - g.saldo }} pontos</p>
+          <p>{{ i18n.t('Faltam') }} {{ i18n.points(p.valorPontos * qty - g.saldo) }}</p>
         }
         <div class="row">
           <button
@@ -46,10 +46,10 @@
             [disabled]="busy || !qty || qty % 1 !== 0 || qty < 1 || qty > p.quantidadeEstoque"
             (click)="save(p, false)"
           >
-            Adicionar ao carrinho
+            {{ i18n.t('Adicionar ao carrinho') }}
           </button>
           <button class="outline" [disabled]="busy || !p.quantidadeEstoque" (click)="save(p, true)">
-            Definir como meta
+            {{ i18n.t('Definir como meta') }}
           </button>
         </div>
       </div>
@@ -60,28 +60,28 @@
         <div class="tile">
           <img class="photo" alt="" [src]="'/assets/foto-produtos/' + p.id + '.jpg'" />
           <h3>{{ p.nome }}</h3>
-          <b>{{ p.valorPontos }} pontos</b>
+          <b>{{ i18n.points(p.valorPontos) }}</b>
           <span class="muted grow">{{
             !p.quantidadeEstoque
-              ? 'Esgotado'
+              ? i18n.t('Esgotado')
               : g.saldo >= p.valorPontos
-                ? 'Disponível para resgate'
-                : 'Faltam ' + (p.valorPontos - g.saldo) + ' pontos'
+                ? i18n.t('Disponível para resgate')
+                : i18n.t('Faltam ') + i18n.points(p.valorPontos - g.saldo)
           }}</span>
-          <button class="action" (click)="selected = p; qty = 1; top()">Ver detalhes</button>
+          <button class="action" (click)="selected = p; qty = 1; top()">{{ i18n.t('Ver detalhes') }}</button>
           <button
             class="plain"
             [disabled]="busy || !p.quantidadeEstoque || g.meta?.produto === p.id"
             (click)="save(p, true)"
           >
-            {{ g.meta?.produto === p.id ? 'Minha meta' : 'Definir como meta' }}
+            {{ g.meta?.produto === p.id ? i18n.t('Minha meta') : i18n.t('Definir como meta') }}
           </button>
         </div>
       } @empty {
-        Nenhuma recompensa encontrada.
+        {{ i18n.t('Nenhuma recompensa encontrada.') }}
       }
     </div>
   }
 } @else if (!message) {
-  Carregando catálogo…
+  {{ i18n.t('Carregando catálogo…') }}
 }

@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { AutenticacaoService } from './../../../autenticacao/services/autenticacao.service';
 import { HomeService } from './../../services/home.service';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
@@ -13,6 +14,7 @@ import { finalize, takeUntil } from 'rxjs/operators';
     standalone: false
 })
 export class CardHomeRankingComponent implements OnInit, OnDestroy {
+  readonly i18n = useLanguage('participants');
 
   private _destroySubscribes$ = new Subject<void>();
 
@@ -53,7 +55,7 @@ export class CardHomeRankingComponent implements OnInit, OnDestroy {
               this._notificao.create(result.messages[0].tipo, result.messages[0].titulo, result.messages[0].mensagem);
           }
           else {
-            this._notificao.error('Ops', 'Tivemos um problema ao buscar sua posição', {nzDuration: 0});
+            this._notificao.error(this.i18n.t('Ops'), this.i18n.t('Tivemos um problema ao buscar sua posição'), {nzDuration: 0});
           }
         }
       );
@@ -76,7 +78,7 @@ export class CardHomeRankingComponent implements OnInit, OnDestroy {
               this._notificao.create(result.messages[0].tipo, result.messages[0].titulo, result.messages[0].mensagem);
           }
           else {
-            this._notificao.error('Ops', 'Tivemos um problema ao buscar sua posição', {nzDuration: 0});
+            this._notificao.error(this.i18n.t('Ops'), this.i18n.t('Tivemos um problema ao buscar sua posição'), {nzDuration: 0});
           }
         }
       );

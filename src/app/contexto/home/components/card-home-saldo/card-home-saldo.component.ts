@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { SaldoService } from './../../../../common/services/saldo.service';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NzNotificationService } from 'ng-zorro-antd/notification';
@@ -13,6 +14,7 @@ import { takeUntil, finalize } from 'rxjs/operators';
     standalone: false
 })
 export class CardHomeSaldoComponent implements OnInit {
+  readonly i18n = useLanguage('achievements');
 
   public pontos = 0;
   public idUsuario = 0;
@@ -47,7 +49,7 @@ export class CardHomeSaldoComponent implements OnInit {
         if (result.messages.length > 0)
               this._notificao.create(result.messages[0].tipo, result.messages[0].titulo, result.messages[0].mensagem);
       } else {
-        this._notificao.error('ERRO', result.errors[0].mensagem, {nzDuration: 0});
+        this._notificao.error(this.i18n.t('ERRO'), result.errors[0].mensagem, {nzDuration: 0});
       }
     });
   }

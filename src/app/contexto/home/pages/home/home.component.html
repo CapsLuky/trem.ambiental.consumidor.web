@@ -1,11 +1,11 @@
 @if (error) {
-  <p role="alert">Não foi possível consultar sua conta. <a href="/home">Tentar novamente</a></p>
+  <p role="alert">{{ i18n.t('Não foi possível consultar sua conta.') }} <a href="/home">{{ i18n.t('Tentar novamente') }}</a></p>
 }
 @if (user.role[0] !== '3') {
   <div class="hero">
-    <h1>Olá, {{ user.nome }}!</h1>
-    <p>Consulte suas participações no programa.</p>
-    <a routerLink="/reciclado">Histórico de reciclagem →</a>
+    <h1>{{ i18n.t('Olá,') }} {{ user.nome }}!</h1>
+    <p>{{ i18n.t('Consulte suas participações no programa.') }}</p>
+    <a routerLink="/reciclado">{{ i18n.t('Histórico de reciclagem →') }}</a>
   </div>
   @if (user.role[0] === "4") {
     <div class="grid"><component-card-home-saldo /><component-card-home-ranking /></div>
@@ -13,40 +13,40 @@
 } @else if (data; as d) {
   @if (!detail) {
     <div class="hero">
-      <h1>Olá, {{ d.perfil.nome.split(' ')[0] }}!</h1>
-      <p>Você já reciclou {{ fmt.format(d.total.kg) }} kg.</p>
-      <strong class="metric">{{ fmt.format(d.objetivo.saldo) }} pontos</strong>
+      <h1>{{ i18n.t('Olá,') }} {{ d.perfil.nome.split(' ')[0] }}!</h1>
+      <p>{{ i18n.t('Você já reciclou') }} {{ fmt.format(d.total.kg) }} kg.</p>
+      <strong class="metric">{{ i18n.points(d.objetivo.saldo) }}</strong>
       <a routerLink="/impacto"
-        >Saldo disponível ·
-        {{ d.perfil.ranking ? d.perfil.ranking + 'º no ranking mensal' : 'Sem posição neste mês' }} →</a
+        >{{ i18n.t('Saldo disponível ·') }}
+        {{ d.perfil.ranking ? d.perfil.ranking + i18n.t('º no ranking mensal') : i18n.t('Sem posição neste mês') }} →</a
       >
     </div>
     @if (pending) {
       <a class="line" routerLink="/loja/pedido"
-        >Pedido #{{ pending.codigo }} aguardando retirada até {{ pending.validade | date: 'dd/MM' }} →</a
+        >{{ i18n.t('Pedido #') }}{{ pending.codigo }} {{ i18n.t('aguardando retirada até') }} {{ i18n.date(pending.validade, 'dd/MM') }} →</a
       >
     }
     <div class="split">
       <div class="panel">
-        <small>Sua próxima recompensa</small>
+        <small>{{ i18n.t('Sua próxima recompensa') }}</small>
         @if (d.objetivo.meta; as m) {
           <div class="line">
             <img class="thumb" alt="" [src]="'/assets/foto-produtos/' + m.produto + '.jpg'" />
             <h2 class="grow">{{ m.nome }}</h2>
-            <b>{{ m.preco }} pts</b>
+            <b>{{ i18n.number(m.preco) }} pts</b>
           </div>
           <div class="line">
-            <b>{{ m.faltam ? 'Faltam ' + m.faltam + ' pontos' : 'Meta atingida!' }}</b
-            >{{ m.progresso }}%
+            <b>{{ m.faltam ? i18n.t('Faltam ') + i18n.points(m.faltam) : i18n.t('Meta atingida!') }}</b
+            >{{ i18n.number(m.progresso) }}%
           </div>
-          <progress aria-label="Progresso da meta" [value]="m.progresso" max="100"></progress>
+          <progress [attr.aria-label]="i18n.t('Progresso da meta')" [value]="m.progresso" max="100"></progress>
           @if (m.faltam && d.objetivo.materiais.length) {
             <p>
-              Recicle mais {{ fmt.format(d.objetivo.materiais[0].kg) }} kg de
-              {{ d.objetivo.materiais[0].nome }} para atingir sua meta.
+              {{ i18n.t('Recicle mais') }} {{ fmt.format(d.objetivo.materiais[0].kg) }} {{ i18n.t('kg de') }}
+              {{ d.objetivo.materiais[0].nome }} {{ i18n.t('para atingir sua meta.') }}
             </p>
             <details>
-              <summary>Equivalência em outros materiais</summary>
+              <summary>{{ i18n.t('Equivalência em outros materiais') }}</summary>
               @for (r of d.objetivo.materiais.slice(1); track r.nome) {
                 <div class="line">
                   {{ r.nome }} <b>{{ fmt.format(r.kg) }} kg</b>
@@ -55,26 +55,25 @@
             </details>
           }
           @if (!m.estoque) {
-            <p class="chip warn">Produto indisponível</p>
+            <p class="chip warn">{{ i18n.t('Produto indisponível') }}</p>
           }
           <div class="row">
             <a class="action" routerLink="/loja/prateleira" [queryParams]="{ produto: m.produto }">{{
-              m.faltam || !m.estoque ? 'Ver no catálogo' : 'Resgatar agora'
+              m.faltam || !m.estoque ? i18n.t('Ver no catálogo') : i18n.t('Resgatar agora')
             }}</a>
-            <a class="plain" routerLink="/loja/prateleira">Trocar</a
-            ><button class="plain" (click)="remove()">Remover</button>
+            <a class="plain" routerLink="/loja/prateleira">{{ i18n.t('Trocar') }}</a
+            ><button class="plain" (click)="remove()">{{ i18n.t('Remover') }}</button>
           </div>
         } @else {
-          <h2>Escolha sua meta</h2>
+          <h2>{{ i18n.t('Escolha sua meta') }}</h2>
           <p>
-            Escolha um produto para acompanhar quantos pontos faltam e quanto reciclar. A meta não reserva
-            estoque nem usa seus pontos.
+            {{ i18n.t('Escolha um produto para acompanhar quantos pontos faltam e quanto reciclar. A meta não reserva estoque nem usa seus pontos.') }}
           </p>
-          <a class="action" routerLink="/loja/prateleira">Explorar recompensas →</a>
+          <a class="action" routerLink="/loja/prateleira">{{ i18n.t('Explorar recompensas →') }}</a>
         }
       </div>
       <div class="panel">
-        <h2>Conquistas</h2>
+        <h2>{{ i18n.t('Conquistas') }}</h2>
         @for (b of badges; track b.nome) {
           @if (b.atual >= b.alvo) {
             <div class="line">
@@ -83,54 +82,54 @@
             </div>
           }
         }
-        <a routerLink="/impacto">Ver meu impacto →</a>
+        <a routerLink="/impacto">{{ i18n.t('Ver meu impacto →') }}</a>
       </div>
     </div>
     <div class="heading">
-      <h2>Já cabem no seu saldo</h2>
-      <a routerLink="/loja/prateleira">Ver catálogo →</a>
+      <h2>{{ i18n.t('Já cabem no seu saldo') }}</h2>
+      <a routerLink="/loja/prateleira">{{ i18n.t('Ver catálogo →') }}</a>
     </div>
     <div class="catalog">
       @for (p of offers; track p.id) {
         <a routerLink="/loja/prateleira" [queryParams]="{ produto: p.id }" class="tile"
           ><img class="photo" alt="" [src]="'/assets/foto-produtos/' + p.id + '.jpg'" />
           <h3>{{ p.nome }}</h3>
-          {{ p.valorPontos }} pontos</a
+          {{ i18n.points(p.valorPontos) }}</a
         >
       } @empty {
-        Continue reciclando para desbloquear recompensas.
+        {{ i18n.t('Continue reciclando para desbloquear recompensas.') }}
       }
     </div>
   } @else {
-    <div class="heading"><h1>Meu impacto</h1></div>
+    <div class="heading"><h1>{{ i18n.t('Meu impacto') }}</h1></div>
     <div class="tiles">
       <div class="tile">
-        Reciclados<strong class="metric">{{ fmt.format(d.total.kg) }} kg</strong>
+        {{ i18n.t('Reciclados') }}<strong class="metric">{{ fmt.format(d.total.kg) }} kg</strong>
       </div>
       <div class="tile">
-        Participações<strong class="metric">{{ d.total.visitas }}</strong>
+        {{ i18n.t('Participações') }}<strong class="metric">{{ d.total.visitas }}</strong>
       </div>
       <div class="tile">
-        Pontos ganhos<strong class="metric">{{ d.total.pontos }}</strong>
+        {{ i18n.t('Pontos ganhos') }}<strong class="metric">{{ i18n.number(d.total.pontos) }}</strong>
       </div>
       <div class="tile">
-        Pedidos recebidos<strong class="metric">{{ d.total.entregues }}</strong>
+        {{ i18n.t('Pedidos recebidos') }}<strong class="metric">{{ d.total.entregues }}</strong>
       </div>
     </div>
     @if (d.total.visitas) {
       <div class="grid">
         <div class="panel">
-          <h2>Evolução mensal</h2>
-          <ta-chart [data]="monthly" kind="bar" title="peso mensal" />
+          <h2>{{ i18n.t('Evolução mensal') }}</h2>
+          <ta-chart [data]="monthly" kind="bar" title="{{ i18n.t('peso mensal') }}" />
         </div>
         <div class="panel">
-          <h2>Materiais</h2>
-          <ta-chart [data]="distribution" kind="pie" title="materiais" />
+          <h2>{{ i18n.t('Materiais') }}</h2>
+          <ta-chart [data]="distribution" kind="pie" title="{{ i18n.t('materiais') }}" />
         </div>
       </div>
     }
-    <h2>Minhas conquistas</h2>
-    <p>As medalhas refletem suas entregas válidas e não alteram o saldo.</p>
+    <h2>{{ i18n.t('Minhas conquistas') }}</h2>
+    <p>{{ i18n.t('As medalhas refletem suas entregas válidas e não alteram o saldo.') }}</p>
     <div class="tiles">
       @for (b of badges; track b.nome) {
         <div class="tile">
@@ -139,7 +138,7 @@
           ></span>
           <h3>{{ b.nome }}</h3>
           <span
-            >{{ b.atual >= b.alvo ? 'Concluída' : fmt.format(b.atual) + ' de' }} · {{ b.alvo }}
+            >{{ b.atual >= b.alvo ? i18n.t('Concluída') + ' ·' : fmt.format(b.atual) + i18n.t(' de') }} {{ b.alvo }}
             {{ b.unidade }}</span
           >
           <progress [attr.aria-label]="b.nome" [max]="b.alvo" [value]="b.atual"></progress>
@@ -148,17 +147,17 @@
     </div>
   }
   <div class="panel">
-    <h2>{{ detail ? 'Histórico de reciclagem' : 'Últimas atividades' }}</h2>
+    <h2>{{ detail ? i18n.t('Histórico de reciclagem') : i18n.t('Últimas atividades') }}</h2>
     @for (a of d.atividades.slice(0, detail ? undefined : 4); track $index) {
       <div class="line">
-        <span class="muted">{{ a.data | date: 'dd/MM/yy' }}</span
+        <span class="muted">{{ i18n.date(a.data, 'dd/MM/yy') }}</span
         ><b class="grow">{{ a.nome }}</b
-        >{{ fmt.format(a.kg) }} kg <span class="chip">+{{ a.pontos }} pts</span>
+        >{{ fmt.format(a.kg) }} kg <span class="chip">+{{ i18n.number(a.pontos) }} pts</span>
       </div>
     } @empty {
-      Sem pesagens.
+      {{ i18n.t('Sem pesagens.') }}
     }
   </div>
 } @else if (!error) {
-  <p role="status">Carregando seu impacto…</p>
+  <p role="status">{{ i18n.t('Carregando seu impacto…') }}</p>
 }

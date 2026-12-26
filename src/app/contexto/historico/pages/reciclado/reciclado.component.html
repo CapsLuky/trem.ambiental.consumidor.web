@@ -1,14 +1,14 @@
-<h1>Histórico de reciclagem</h1>
+<h1>{{ i18n.t('Histórico de reciclagem') }}</h1>
 <section>
   <article>
     <div>
-      <span>Total no período · {{peso}} kg</span>
+      <span>{{ i18n.t('Total no período ·') }} {{ i18n.number(peso) }} kg</span>
     </div>
     <div>
-      <span>De </span>
-      <nz-date-picker [(ngModel)]="dataInicio" [nzAllowClear]="false" [nzFormat]="'dd/MM/yyyy'" (ngModelChange)="filtrarHistoricoPesagem()"></nz-date-picker>
-      <span>Até:</span>
-      <nz-date-picker [(ngModel)]="dataFim" [nzAllowClear]="false" [nzFormat]="'dd/MM/yyyy'" (ngModelChange)="filtrarHistoricoPesagem()"></nz-date-picker>
+      <span>{{ i18n.t('De') }} </span>
+      <nz-date-picker [(ngModel)]="dataInicio" [nzAllowClear]="false" [nzFormat]="i18n.dateFormat" (ngModelChange)="filtrarHistoricoPesagem()"></nz-date-picker>
+      <span>{{ i18n.t('Até:') }}</span>
+      <nz-date-picker [(ngModel)]="dataFim" [nzAllowClear]="false" [nzFormat]="i18n.dateFormat" (ngModelChange)="filtrarHistoricoPesagem()"></nz-date-picker>
     </div>
   </article>
 
@@ -20,12 +20,12 @@
       [nzLoading]="tabelaLoad"
       [nzLoadingDelay]="200"
       [nzScroll]="{ x: '440px' }"
-      nzTitle="Itens reciclados">
+      nzTitle="{{ i18n.t('Itens reciclados') }}">
       <thead>
         <tr>
-          <th nzWidth="100px">Reciclável</th>
-          <th nzWidth="100px">Peso</th>
-          <th nzWidth="100px">Data</th>
+          <th nzWidth="100px">{{ i18n.t('Reciclável') }}</th>
+          <th nzWidth="100px">{{ i18n.t('Peso') }}</th>
+          <th nzWidth="100px">{{ i18n.t('Data') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -33,8 +33,8 @@
           <tr>
             <ng-container>
               <td>{{ data.reciclavel }}</td>
-              <td>{{ data.peso }}</td>
-              <td>{{ data.dataLancamento | date:"dd/MM/yyyy" }}</td>
+              <td>{{ i18n.number(data.peso) }}</td>
+              <td>{{ i18n.date(data.dataLancamento, 'dd/MM/yyyy') }}</td>
             </ng-container>
           </tr>
         }
