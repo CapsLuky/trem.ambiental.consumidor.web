@@ -5,19 +5,19 @@ import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { concatMap, takeUntil } from 'rxjs/operators';
 
-import { EParametroUsuario } from "@EnumCommon";
+import { EParametroUsuario } from '@EnumCommon';
 import { AutenticacaoService } from './../../services/autenticacao.service';
 import { UsuarioOutputModel } from '../../models/usuarioOutput.model';
 
 @Component({
-    selector: 'page-login',
-    templateUrl: './login.component.html',
-    styleUrls: ['./login.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'page-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class LoginComponent implements OnInit, OnDestroy {
-  public usuario: UsuarioOutputModel = new UsuarioOutputModel('','');
+  public usuario: UsuarioOutputModel = new UsuarioOutputModel('', '');
   public processando = false;
   public mensagemError!: string;
   public loginFormInvalido = false;
@@ -29,10 +29,10 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly router: Router,
-    private readonly autenticacaoService: AutenticacaoService) { }
+    private readonly autenticacaoService: AutenticacaoService,
+  ) {}
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   public onKeyupLogarComEnter() {
     this.onClickLogar();
@@ -48,38 +48,37 @@ export class LoginComponent implements OnInit, OnDestroy {
       return;
     }
 
+    if (this.processando) return;
     this.processando = true;
     this.mensagemError = '';
 
-    this.autenticacaoService.logar(this.usuario)
-    .pipe(
-      concatMap(resultLogin => {
-      if (!resultLogin.success) {
-        this.mensagemError = resultLogin.errors[0].mensagem;
-        this.processando = false;
-        return EMPTY;
-      }
-      return this.autenticacaoService.verificarPrimeiroCadastro(resultLogin.payload.id);
-      }),
-      takeUntil(this._destroySubscribes$)
-    )
-    .subscribe(resultPrimeiroCadastro => {
+    this.autenticacaoService
+      .logar(this.usuario)
+      .pipe(
+        concatMap((resultLogin) => {
+          if (!resultLogin.success) {
+            this.mensagemError = resultLogin.errors[0].mensagem;
+            this.processando = false;
+            return EMPTY;
+          }
+          return this.autenticacaoService.verificarPrimeiroCadastro(resultLogin.payload.id);
+        }),
+        takeUntil(this._destroySubscribes$),
+      )
+      .subscribe((resultPrimeiroCadastro) => {
+        if (resultPrimeiroCadastro.success) {
+          localStorage.setItem(EParametroUsuario.PrimeiroCadastro, resultPrimeiroCadastro.payload.toString());
 
-      if (resultPrimeiroCadastro.success) {
-
-        localStorage.setItem(EParametroUsuario.PrimeiroCadastro, resultPrimeiroCadastro.payload.toString());
-
-        if(resultPrimeiroCadastro.payload){
-          this.router.navigate(['/home']);
+          if (resultPrimeiroCadastro.payload) {
+            this.router.navigate(['/home']);
+          } else {
+            this.router.navigate(['/primeiro-cadastro/dados-pessoais']);
+          }
         } else {
-          this.router.navigate(['/primeiro-cadastro/dados-pessoais']);
+          this.mensagemError = resultPrimeiroCadastro.errors[0].mensagem;
+          this.processando = false;
         }
-
-      } else {
-        this.mensagemError = resultPrimeiroCadastro.errors[0].mensagem;
-        this.processando = false;
-      }
-    });
+      });
   }
 
   public onClickIrParaEsqueceuSenha() {
@@ -92,5 +91,4 @@ export class LoginComponent implements OnInit, OnDestroy {
     this._destroySubscribes$.next();
     this._destroySubscribes$.complete();
   }
-
 }

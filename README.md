@@ -1,6 +1,29 @@
-# Trem Ambiental · Consumer portal
+![Trem Ambiental](src/assets/marca.svg)
 
-Consumers review their point balance and ranking, browse rewards, manage a cart and track deliveries. Partners retain their own recycling history. First access uses an emailed reset link and a personal details form with a masked postal code.
+# Personal recycling rewards
+
+Choose a reward, see how many kilograms would close the gap and follow the order through pickup. Every point and achievement can be traced to a recorded weighing or delivery.
+
+![Personal recycling rewards](docs/portfolio/v2/03-credito.png)
+
+## From collection to pickup
+
+```mermaid
+flowchart LR
+    A[Operator portal] -->|Weighing| N[Nginx]
+    B[Consumer portal] -->|Goal and cart| N
+    N -->|JWT| C[ASP.NET Core 10]
+    C --> D[Domain services]
+    D --> E[Dapper and MySqlConnector]
+    E --> F[(MySQL 8.4)]
+    F -->|Valid credits and orders| G[Progress and analytics]
+    G --> A
+    G --> B
+```
+
+A participant chooses a reward. At the desk an operator records weight. The API prices the material and updates goal history in the same transaction. Spending points on the selected item closes the goal at checkout. Delivery counts separately. Cancelling a weighing changes current progress and badges. Choosing a goal never holds stock or points.
+
+The portals use Angular 22, NG-ZORRO 22, local Inter and Manrope fonts, Lucide icons and lazy Apache ECharts 6 visualizations with text alternatives. The interface is in Brazilian Portuguese. A same-origin proxy keeps API requests and product images on the portal host.
 
 ## Local demo
 
@@ -14,7 +37,7 @@ docker compose up --build -d --wait
 
 Open [the consumer portal](http://localhost:4201) and use `consumidor@example.test` with `DEMO_CONSUMIDOR` from the API's private .env. The two Nginx services share product photos and proxy /api/ to the .NET 10 backend. The internal MySQL 8.4 database initializes demo records on first start. Credentials are hashed with BCrypt. All outbound demo mail stays in /mail inside the API container.
 
-Start at 120 points. Reload Home after the operator credits 100 points. In Prateleira, choose the 150-point Garrafa térmica and confirm Fazer pedido. Check the 70-point balance and the Entregue status in Meus pedidos.
+At 120 points choose **Garrafa térmica** as a goal under **Recompensas**. Refresh **Início** after the operator weighs 5 kg of PET. Use **Resgatar agora**, add the bottle to the cart and confirm the 150-point redemption. Check the 70-point balance and the Entregue status in Meus pedidos.
 
 | Role | Demo account | Scope |
 | --- | --- | --- |
@@ -24,6 +47,8 @@ Start at 120 points. Reload Home after the operator credits 100 points. In Prate
 | 4 | parceiro@example.test | Partner features and existing API permissions |
 
 Only roles 1 and 2 may sign into the operator portal. Refer to the [API guide](../trem.ambiental.api/README.md) for the account variables, standalone backend settings and the status codes.
+
+The helper generates passwords and database secrets with OpenSSL and preserves any existing .env. Keep the file private. A new data volume initializes the deterministic demo. Apply the API repository's `db/03-evolution.sql` once for an existing v1 database.
 
 ## Development
 
@@ -38,7 +63,7 @@ npm start
 
 The development server listens on port 4301. Its proxy targets the API on 8080 and product images on 4201. Karma uses Jasmine and ChromeHeadless. Set CHROME_BIN to a local Chromium executable if needed.
 
-Feature modules, routes, page components and API services live under src/app/contexto. Shared navigation, helpers and guards live under src/app/common. The authentication service posts email and senha to /api/v1/Autenticacao/login. Requests to /api/ carry the JWT. Check success, payload, messages and errors. A false payload can indicate a rejected business operation. Keep API authorization independent of menu visibility.
+Feature modules, routes, page components and API services live under src/app/contexto. The shell lives in contexto/inicio. Shared helpers and guards live in src/app/common. The authentication service posts email and senha to /api/v1/Autenticacao/login. Requests to /api/ carry the JWT. Check success, payload, messages and errors. A false payload can indicate a rejected business operation. Keep API authorization independent of menu visibility.
 
 ## Browser verification
 
@@ -47,27 +72,32 @@ Use a fresh disposable demo database. From the API directory run the following c
 ```sh
 npm ci --prefix tests
 (cd tests && npx playwright install chromium)
+npm --prefix tests run evolution
 npm --prefix tests run portfolio
+npm --prefix tests run audit:ui
+npm --prefix tests run lighthouse
 ```
 
-## Portfolio
+## Design choices
 
-![Consumer · login](docs/portfolio/01-login.png)
+The application builder keeps feature modules lazy. Karma and Jasmine run through the Angular build package. Charts load only when mounted. Each chart exposes the underlying values as text. Tables scroll inside their container on compact screens. The API owns authorization, balance and stock. The portal uses browser calculations only for previews. Playwright exercises the exchange across both portals and compares results against MySQL.
 
-![Consumer · saldo](docs/portfolio/02-saldo.png)
+## From v1 to v2
 
-![Consumer · credito](docs/portfolio/03-credito.png)
+The original experience focused on recording weight and browsing a store. Version 2 follows a personal target through collection, checkout and delivery. The management view compares participation and redemption across time.
 
-![Consumer · catalogo](docs/portfolio/04-catalogo.png)
+| Original | Current |
+| --- | --- |
+| ![Original](docs/portfolio/v1/02-saldo-mobile.png) | ![Current](docs/portfolio/v2/10-meta-mobile.png) |
 
-![Consumer · carrinho](docs/portfolio/05-carrinho.png)
+## Gallery
 
-![Consumer · resgate](docs/portfolio/06-resgate.png)
+![Catalog](docs/portfolio/v2/04-catalogo.png)
 
-![Consumer · historico](docs/portfolio/07-historico.png)
+![Impact](docs/portfolio/v2/12-impacto.png)
 
-![Consumer · entregue](docs/portfolio/08-entregue.png)
+![Cart](docs/portfolio/v2/05-carrinho.png)
 
-![Consumer · saldo-final](docs/portfolio/09-saldo-final.png)
+![Achievements](docs/portfolio/v2/13-conquistas-mobile.png)
 
-[Desktop and mobile captures](docs/portfolio/)
+[Original gallery](docs/portfolio/v1/) · [Current desktop and mobile captures](docs/portfolio/v2/)

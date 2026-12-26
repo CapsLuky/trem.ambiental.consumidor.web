@@ -1,10 +1,11 @@
+<h1>Histórico de reciclagem</h1>
 <section>
   <article>
     <div>
-      <span>Total do peso no período: {{peso}}</span>
+      <span>Total no período · {{peso}} kg</span>
     </div>
     <div>
-      <span>Período De: </span>
+      <span>De </span>
       <nz-date-picker [(ngModel)]="dataInicio" [nzAllowClear]="false" [nzFormat]="'dd/MM/yyyy'" (ngModelChange)="filtrarHistoricoPesagem()"></nz-date-picker>
       <span>Até:</span>
       <nz-date-picker [(ngModel)]="dataFim" [nzAllowClear]="false" [nzFormat]="'dd/MM/yyyy'" (ngModelChange)="filtrarHistoricoPesagem()"></nz-date-picker>
@@ -18,11 +19,11 @@
       nzTableLayout="fixed"
       [nzLoading]="tabelaLoad"
       [nzLoadingDelay]="200"
-      [nzScroll]="{ x: 'scroll', y: 'null' }"
+      [nzScroll]="{ x: '440px' }"
       nzTitle="Itens reciclados">
       <thead>
         <tr>
-          <th nzWidth="100px">Reciclavel</th>
+          <th nzWidth="100px">Reciclável</th>
           <th nzWidth="100px">Peso</th>
           <th nzWidth="100px">Data</th>
         </tr>

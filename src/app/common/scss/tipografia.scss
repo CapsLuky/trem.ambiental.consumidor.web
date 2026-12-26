@@ -1,12 +1,6 @@
-//@import url("https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700");
-@use 'cores.scss' as *;
-
-
-body {
-  height: 100%;
-  overflow: hidden;
-  font-family: "Open Sans", sans-serif !important;
-}
+@use "cores.scss" as *;
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/manrope/index.css';
 
 @mixin font-variaveis-comum {
   color: $cinzaPrimario;

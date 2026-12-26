@@ -22,6 +22,10 @@
     "@angular/router": "^22.0.0",
     "@auth0/angular-jwt": "5.2.0",
     "@ctrl/tinycolor": "^3.6.1",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "echarts": "^6.1.0",
+    "lucide": "^1.96.0",
     "moment": "^2.29.1",
     "ng-zorro-antd": "^22.0.0",
     "ngx-mask": "^22.0.0",
@@ -30,7 +34,7 @@
     "zone.js": "~0.16.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.0.0",
+    "@angular/build": "22.3.2",
     "@angular/cli": "^22.0.0",
     "@angular/compiler-cli": "^22.0.0",
     "@types/jasmine": "~4.3.0",

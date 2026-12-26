@@ -1,49 +1,87 @@
-<section>
-  <article>
-    <component-card-saldo></component-card-saldo>
-  </article>
-
-  <article>
-    @for (item of produtoList; track item) {
-      <nz-card
-        [nzActions]="[botao]"
-        [nzLoading]="false"
-        [nzHoverable]="false"
-        [nzBodyStyle]="{'padding': '5px 15px 5px 15px'}"
-        >
-        <div>
-          <img
-            nz-image
-            [nzSrc]="item.imagem"
-            [nzPlaceholder]="placeholder"
-            [nzFallback]="fallback"
-            />
-          <aside>
-            <h5 nz-typography>{{item.nome}}</h5>
-            <span>{{item.descricao}}</span>
-            <div class="rodape">
-              <div><strong>{{item.valorPontos}}</strong> &nbsp; pontos</div>
-              <div>{{item.quantidadeEstoque}} em estoque</div>
-            </div>
-          </aside>
-        </div>
-      </nz-card>
-      <ng-template #botao>
-        <button
-          style="width: 90%"
-          nz-button
-          nzType="primary"
-          (click)="onBtnPedir(item.id)"
-          [disabled]="item.quantidadeEstoque <= 0"
+<div class="heading">
+  <h1>Recompensas</h1>
+  <a routerLink="/loja/carrinho" class="outline"><i data-icon="ShoppingBag"></i>Carrinho</a>
+</div>
+@if (message) {
+  <p role="alert">{{ message }}</p>
+}
+@if (goal; as g) {
+  <div class="heading">
+    <input
+      class="field"
+      type="search"
+      [(ngModel)]="term"
+      aria-label="Pesquisar produto"
+      placeholder="Pesquisar produto"
+    />
+    <label><input type="checkbox" [(ngModel)]="only" /> Disponíveis com meus {{ g.saldo }} pontos</label>
+    <select class="field" aria-label="Ordenação" [(ngModel)]="sort">
+      <option [ngValue]="0">Destaques</option>
+      <option [ngValue]="1">Menos pontos</option>
+      <option [ngValue]="-1">Mais pontos</option>
+    </select>
+  </div>
+  @if (selected; as p) {
+    <div class="split panel">
+      <img
+        class="photo"
+        [alt]="p.nome"
+        style="height: 300px"
+        [src]="'/assets/foto-produtos/' + p.id + '.jpg'"
+      />
+      <div>
+        <button class="plain" (click)="selected = undefined">← Voltar ao catálogo</button>
+        <h2>{{ p.nome }}</h2>
+        <p>{{ p.descricao }} · {{ p.quantidadeEstoque }} em estoque</p>
+        <label
+          >Quantidade<input class="field" type="number" min="1" [max]="p.quantidadeEstoque" [(ngModel)]="qty"
+        /></label>
+        <strong class="metric">{{ p.valorPontos * qty }} pontos</strong>
+        @if (p.valorPontos * qty > g.saldo) {
+          <p>Faltam {{ p.valorPontos * qty - g.saldo }} pontos</p>
+        }
+        <div class="row">
+          <button
+            class="action"
+            [disabled]="busy || !qty || qty % 1 !== 0 || qty < 1 || qty > p.quantidadeEstoque"
+            (click)="save(p, false)"
           >
-          <span>Pedir</span>
-        </button>
-      </ng-template>
-    }
-
-  </article>
-
-
-
-</section>
-
+            Adicionar ao carrinho
+          </button>
+          <button class="outline" [disabled]="busy || !p.quantidadeEstoque" (click)="save(p, true)">
+            Definir como meta
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="catalog">
+      @for (p of visible; track p.id) {
+        <div class="tile">
+          <img class="photo" alt="" [src]="'/assets/foto-produtos/' + p.id + '.jpg'" />
+          <h3>{{ p.nome }}</h3>
+          <b>{{ p.valorPontos }} pontos</b>
+          <span class="muted grow">{{
+            !p.quantidadeEstoque
+              ? 'Esgotado'
+              : g.saldo >= p.valorPontos
+                ? 'Disponível para resgate'
+                : 'Faltam ' + (p.valorPontos - g.saldo) + ' pontos'
+          }}</span>
+          <button class="action" (click)="selected = p; qty = 1; top()">Ver detalhes</button>
+          <button
+            class="plain"
+            [disabled]="busy || !p.quantidadeEstoque || g.meta?.produto === p.id"
+            (click)="save(p, true)"
+          >
+            {{ g.meta?.produto === p.id ? 'Minha meta' : 'Definir como meta' }}
+          </button>
+        </div>
+      } @empty {
+        Nenhuma recompensa encontrada.
+      }
+    </div>
+  }
+} @else if (!message) {
+  Carregando catálogo…
+}

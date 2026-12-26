@@ -1,32 +1,15 @@
-<nz-layout style="height: 100%;">
-  <nz-header>
-    <component-menu-superior
-      [menuLateralFechadoInput]="menuLateralFechado"
-      (menuLateralAbertoClick)="onAbrirFecharMenu()">
-    </component-menu-superior>
-  </nz-header>
-
-  <nz-layout>
-    <nz-sider [nzTheme]="'light'"
-              style="background:#fff; overflow: auto;"
-              [nzReverseArrow]="'false'"
-              nzCollapsible
-              [(nzCollapsed)]="menuLateralFechado"
-              [nzTrigger]="null"
-              [nzCollapsedWidth]="0">
-      <component-menu-lateral></component-menu-lateral>
-    </nz-sider>
-
-    <nz-layout>
-
-      <!-- <ui-element-cabecalho></ui-element-cabecalho> -->
-
-      <nz-content>
-
-          <router-outlet></router-outlet>
-
-      </nz-content>
-    </nz-layout>
-  </nz-layout>
-
-</nz-layout>
+<header class="consumer">
+  <img src="assets/marca.svg" alt="Trem Ambiental" width="187" />
+  <nav>
+    @for (l of links; track l[1]) {
+      <a [routerLink]="l[1]" routerLinkActive="selected"><i [attr.data-icon]="l[2]"></i>{{ l[0] }}</a>
+    }
+  </nav>
+  <div class="row">
+    @if (role === 3) {
+      <a class="plain" routerLink="/loja/carrinho" aria-label="Carrinho"><i data-icon="ShoppingBag"></i></a>
+    }
+    <button class="plain" (click)="exit()" aria-label="Sair"><i data-icon="LogOut"></i></button>
+  </div>
+</header>
+<main class="wrap personal"><router-outlet /></main>

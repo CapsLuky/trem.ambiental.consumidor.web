@@ -1,56 +1,37 @@
-import { Component, HostListener, OnChanges, OnInit, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
-
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Router } from '@angular/router';
+import { TokenService } from '../../../autenticacao/services/token.service';
 @Component({
-    selector: 'page-inicio',
-    templateUrl: './inicio.component.html',
-    styleUrls: ['./inicio.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'page-inicio',
+  standalone: false,
+  templateUrl: './inicio.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class InicioComponent implements OnInit, OnChanges {
-
-  menuLateralFechado = false;
-
-  constructor() {
-   }
-
-  ngOnInit(): void {
-    this.isBiggerScreen();
+export class InicioComponent {
+  router = inject(Router);
+  token = inject(TokenService);
+  user = this.token.buscarTokenModel();
+  ngOnInit() {
+    if (localStorage.getItem('PCA') === 'false')
+      this.router.navigateByUrl('/primeiro-cadastro/dados-pessoais');
   }
-
-  ngOnChanges(changes: SimpleChanges) {
-    changes.menuLateralAberto.currentValue = !changes.menuLateralAberto.currentValue;
+  role = Number(this.user.role[0]);
+  exit() {
+    this.token.logout();
+    this.router.navigate(['/login']);
   }
-
-  onAbrirFecharMenu() {
-    this.menuLateralFechado = !this.menuLateralFechado;
-  }
-
-  // Calcula a largura da tela para esconder o menu lateral de forma altomática
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any) {
-    if (event.target.innerWidth < 768) {
-      this.menuLateralFechado = true;
-      localStorage.setItem("telaPequena", "sim")
-    } else {
-      this.menuLateralFechado = false;
-      localStorage.setItem("telaPequena", "nao")
-    }
-  }
-
-  isBiggerScreen() {
-    const width =
-      window.innerWidth ||
-      document.documentElement.clientWidth ||
-      document.body.clientWidth;
-
-    if (width < 768) {
-      this.menuLateralFechado = true;
-      localStorage.setItem("telaPequena", "sim")
-    } else {
-      this.menuLateralFechado = false;
-      localStorage.setItem("telaPequena", "nao")
-    }
-  }
-
+  links =
+    this.role === 4
+      ? [
+          ['Início', '/home', 'House'],
+          ['Histórico', '/reciclado', 'History'],
+          ['Perfil', '/cadastro/dados-pessoais', 'UserRound'],
+        ]
+      : [
+          ['Início', '/home', 'House'],
+          ['Recompensas', '/loja/prateleira', 'Gift'],
+          ['Meu impacto', '/impacto', 'Leaf'],
+          ['Pedidos', '/loja/pedido', 'ClipboardList'],
+          ['Perfil', '/cadastro/dados-pessoais', 'UserRound'],
+        ];
 }

@@ -1,24 +1,5 @@
-<nz-spin [nzSpinning]="onRankingLoad" [nzDelay]="150">
-  <nz-card [nzBodyStyle]="{'padding': '15px 15px 15px 15px'}">
-    <div class="corpo">
-      <h5 nz-typography>
-        Ranking
-      </h5>
-
-      <div class="mes-atual">
-        <span style="font-size: large;" nz-typography>
-          Sua posição neste mês
-        </span>
-        <span style="font-size: x-large; margin-top: 8px;" nz-typography>
-            {{pontosMesAtual}}º lugar
-        </span>
-      </div>
-      <nz-divider></nz-divider>
-
-      <span style="font-size: large;" nz-typography>
-        Mês anterior: {{pontosMesAnterior}}º lugar
-      </span>
-
-    </div>
-  </nz-card>
-</nz-spin>
+<div class="panel">
+  <h2>Ranking mensal</h2>
+  <div class="line">Mês atual <b>{{pontosMesAtual > 0 ? pontosMesAtual + 'º lugar' : 'Sem posição'}}</b></div>
+  <div class="line">Mês anterior <b>{{pontosMesAnterior > 0 ? pontosMesAnterior + 'º lugar' : 'Sem posição'}}</b></div>
+</div>

@@ -1,3 +1,4 @@
+<div class="heading"><h1>Meu perfil</h1><a routerLink="/login/trocar-senha">Alterar senha</a></div>
 <nz-spin [nzSpinning]="bloquearTela" [nzDelay]="200" [nzSize]="'large'" [nzTip]="'Aguarde...'">
   <section>
 
@@ -82,9 +83,9 @@
               </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-              <nz-form-label>Gênero</nz-form-label>
+              <nz-form-label nzFor="gender">Gênero</nz-form-label>
               <nz-form-control [nzValidateStatus]="generoValido" nzHasFeedback nzErrorTip="O gênero é obrigatório">
-                <nz-select
+                <nz-select nzId="gender"
                   (ngModelChange)="onGeneroSelecionado($event)"
                   nzShowSearch
                   nzPlaceHolder="Selecione seu gênero"
@@ -123,7 +124,7 @@
                   name="condominio"
                   [(ngModel)]="endereco.condominio"
                   required />
-                <!-- <nz-select
+                <!-- <nz-select nzId="gender"
                 (ngModelChange)="onCondominioSelecionado()"
                 nzShowSearch
                 nzPlaceHolder="Selecione o condomínio"
@@ -172,7 +173,7 @@
           </div>
           <div>
             <nz-form-item>
-              <nz-form-label>Gênero</nz-form-label>
+              <nz-form-label nzFor="gender">Gênero</nz-form-label>
               <nz-form-control>
                 <p><strong>{{usuario.genero}}</strong></p>
               </nz-form-control>

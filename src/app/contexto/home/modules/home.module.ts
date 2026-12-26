@@ -1,3 +1,4 @@
+import {Chart} from "src/app/chart";
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -19,6 +20,7 @@ import { CardHomeSaldoComponent } from '../components/card-home-saldo/card-home-
     CardHomeSaldoComponent
   ],
   imports: [
+    Chart,
     CommonModule,
     RouterModule.forChild(HomeRoutes),
     NzCardModule,
