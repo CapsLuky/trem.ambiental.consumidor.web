@@ -1,111 +1,64 @@
-@if (carrinho !== null) {
-<section>
-  <article>
-    <component-card-saldo></component-card-saldo>
-  </article>
-
-  <article>
-    <nz-spin class="cardHeader" nzTip="Buscando carrinho" [nzSpinning]="onBuscarCarrinhoLoad">
-      <nz-card >
-        <span>Total do pedido:</span>
-        <span><strong>{{carrinho.valorTotal}}</strong></span>
-        <button nz-button nzType="primary" [nzLoading]="onBtnFazerPedidoLoad" (click)="onBtnFazerPedido()">Fazer pedido</button>
-      </nz-card>
-    </nz-spin>
-  </article>
-
-  <article >
-    @for (item of carrinho.items; track item.idProduto) {
-          <nz-card
-            [nzActions]="[inputQtd, btnExcluir]"
-            [nzLoading]="false"
-            [nzHoverable]="false"
-            [nzBodyStyle]="{'padding': '5px 15px 5px 15px'}"
+<h1>Carrinho</h1>
+<p><a routerLink="/loja/prateleira">← Continuar escolhendo</a></p>
+@if (confirmed) {
+  <div class="panel" role="status">
+    <h2>Pedido confirmado</h2>
+    <p>Apresente o código do pedido no ponto de coleta dentro do prazo.</p>
+    <a class="action" routerLink="/loja/pedido">Acompanhar pedido</a>
+  </div>
+} @else if (onBuscarCarrinhoLoad) {
+  Carregando carrinho…
+} @else if (carrinho && carrinho.items.length) {
+  <div class="split">
+    <div class="panel">
+      @for (item of carrinho.items; track item.idProduto) {
+        <div class="line">
+          <img class="thumb" [src]="item.imagem" alt="" /><b class="grow">{{ item.produtoNome }}</b>
+          {{ item.valorTotal }} pts
+          <nz-input-number
+            nzPlaceHolder="Quantidade"
+            [nzDisabled]="review || onBtnFazerPedidoLoad"
+            [(ngModel)]="item.quantidade"
+            [nzMin]="1"
+            (ngModelChange)="onInputNumberAtualizarItem($event, item.idProduto)"
+          />
+          <button
+            class="plain error"
+            [disabled]="review || onBtnRemoverLoad"
+            (click)="onBtnRemoverItem(item.idProduto)"
           >
-            <div>
-                <img
-                  nz-image
-                  [nzSrc]="item.imagem"
-                  [nzPlaceholder]="placeholder"
-                  [nzFallback]="fallback"
-                />
-              <aside>
-
-                <h5 nz-typography>{{item.produtoNome}}</h5>
-                <!-- <span>{{item.descricao}}</span> -->
-
-                <div class="rodape">
-                  <div><strong>{{item.valorTotal}}</strong> &nbsp; pontos</div>
-                  <div></div>
-                </div>
-              </aside>
-            </div>
-          </nz-card>
-          <ng-template #inputQtd>
-            <nz-input-number class="inputQtd"
-                             [(ngModel)]="item.quantidade"
-                             [nzSize]="'large'"
-                             [nzMin]="1"
-                             [nzStep]="1"
-                             (ngModelChange)="onInputNumberAtualizarItem($event,item.idProduto)">
-              </nz-input-number>
-          </ng-template>
-          <ng-template #btnExcluir>
-            <a nz-button
-               nzType="text"
-               nzDanger
-               [nzSize]="'large'"
-               [nzLoading]="onBtnRemoverLoad"
-               (click)="onBtnRemoverItem(item.idProduto)">
-                  <i nz-icon nzType="delete" nzTheme="outline"></i>
-                  Remover
-            </a>
-          </ng-template>
-
-    }
-  </article>
-</section>
-
-
+            Remover
+          </button>
+        </div>
+      }
+    </div>
+    <div class="panel">
+      <h2>{{ review ? 'Confirmar resgate' : 'Resumo' }}</h2>
+      <div class="line">
+        Saldo <b>{{ saldo }} pts</b>
+      </div>
+      <div class="line">
+        Total <b>{{ carrinho.valorTotal }} pts</b>
+      </div>
+      <p>
+        Saldo após o resgate <b>{{ saldo - carrinho.valorTotal }} pontos</b>
+      </p>
+      @if (review) {
+        <p>Retire no ponto de coleta até {{ carrinho.validade | date: 'dd/MM/yyyy' }}.</p>
+        <button class="action" [disabled]="onBtnFazerPedidoLoad" (click)="onBtnFazerPedido()">
+          Confirmar resgate</button
+        ><button class="plain" (click)="review = false">Voltar</button>
+      } @else {
+        <button
+          class="action"
+          [disabled]="saldo < carrinho.valorTotal || onBtnFazerPedidoLoad"
+          (click)="review = true"
+        >
+          {{ saldo < carrinho.valorTotal ? 'Saldo insuficiente' : 'Revisar resgate' }}
+        </button>
+      }
+    </div>
+  </div>
 } @else {
-<section>
-  <article>
-    <nz-card >
-      <span style="margin-right: 15px;">Total do pedido:</span>
-      <span style="margin-right: 20px;"><strong>0</strong></span>
-      <button nz-button nzType="primary" disabled>Fazer pedido</button>
-    </nz-card>
-  </article>
-
-  <article>
-    <nz-card
-      style="max-width: 450px;"
-      [nzActions]="[inputQtd, btnExcluir]"
-      [nzBodyStyle]="{'padding': '5px 15px 5px 15px'}"
-      [nzCover]="coverTemplate">
-  </nz-card>
-
-  <ng-template #inputQtd>
-    <nz-input-number class="inputQtd"
-                     [nzSize]="'large'"
-                     nzDisabled="true"
-                     >
-      </nz-input-number>
-  </ng-template>
-  <ng-template #btnExcluir>
-    <a nz-button
-       nzType="text"
-       disabled="true"
-       nzDanger
-       [nzSize]="'large'">
-          <i nz-icon nzType="delete" nzTheme="outline"></i>
-          Remover
-    </a>
-  </ng-template>
-  <ng-template #coverTemplate>
-    <img src="../../../../../assets/img/carrinho_vazio.svg"/>
-  </ng-template>
-
-  </article>
-</section>
+  Seu carrinho está vazio.
 }

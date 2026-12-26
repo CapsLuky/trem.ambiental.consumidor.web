@@ -1,48 +1,29 @@
-<section>
-  <article>
-    <nz-card >
-      <span>Meus pedidos</span>
-    </nz-card>
-  </article>
-
-  <article>
-    @for (pedido of pedidos; track pedido) {
-      <nz-card [nzTitle]='pedido.pedidoStatusNome'
-        [nzLoading]="false"
-        [nzHoverable]="false"
-        [nzBodyStyle]="{'padding': '5px 15px 5px 15px'}">
-        <div class="linha">
-          <div>
-            <span style="margin-right: 10px;">Código do pedido</span>
-            <span><strong>{{pedido.idPedido}}</strong></span>
-          </div>
-        </div>
-        <div class="linha">
-          <div>
-            <span style="margin-right: 10px;">Pedido em:</span>
-            <span style="margin-right: 20px;"><strong>{{pedido.dataPedido | date:'dd/MM/yyyy'}} </strong></span>
-          </div>
-          <div>
-            <span style="margin-right: 10px;">Válido até:</span>
-            <span><strong>{{pedido.validade | date:'dd/MM/yyyy'}}</strong></span>
-          </div>
-        </div>
-        <div class="linha">
-          <span>Itens do pedido:</span>
-        </div>
-        @for (item of pedido.items; track item) {
-          <aside>
-            <span style="margin-right: 10px;">{{item.produtoNome}}</span>
-            <span style="margin-right: 10px;">Quantidade</span>
-            <span><strong>{{item.quantidade}}</strong></span>
-          </aside>
-        }
-        <div class="linha">
-          <span style="margin-right: 10px;">Valor total</span>
-          <span style="margin-right: 20px; margin-bottom: 15px;"><strong>{{pedido.valorTotal}}</strong></span>
-        </div>
-      </nz-card>
-    }
-
-  </article>
-</section>
+<h1>Meus pedidos</h1>
+<p>Apresente o código no ponto de coleta até a data indicada.</p>
+@if (data; as d) {
+  @for (o of d.pedidos; track o.codigo) {
+    <div class="panel" style="margin-bottom: 16px">
+      <div class="heading">
+        <h2>Pedido #{{ o.codigo }}</h2>
+        <span class="chip" [class.warn]="o.estado !== 3">{{ o.situacao }}</span>
+      </div>
+      <div class="line">
+        {{ o.itens }} <b>{{ o.pontos }} pontos</b>
+      </div>
+      <p>
+        Solicitado em {{ o.data | date: 'dd/MM/yyyy HH:mm' }} → Válido até
+        {{ o.validade | date: 'dd/MM/yyyy' }}
+      </p>
+      @if (o.fim) {
+        <b>{{ o.situacao }} em {{ o.fim | date: 'dd/MM/yyyy' }}</b>
+      }
+      @if (o.estado === 4 || o.estado === 5) {
+        <p>{{ o.pontos }} pontos devolvidos ao saldo.</p>
+      }
+    </div>
+  } @empty {
+    <a routerLink="/loja/prateleira">Nenhum pedido ainda. Conheça as recompensas →</a>
+  }
+} @else {
+  <p>{{ error ? 'Pedidos indisponíveis.' : 'Carregando pedidos…' }}</p>
+}

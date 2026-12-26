@@ -29,4 +29,19 @@ describe('PrateleiraComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('combines stock, name and balance filters without mutating the catalog', () => {
+    component.goal = {saldo: 120, meta: null, materiais: []};
+    component.products = [90, 120, 130].map((valorPontos,id)=>({
+      id, nome: 'Vaso '+id, valorPontos, ativo:true, quantidadeEstoque:id, quantidadeEstoqueBaixo:1,
+      tipo:{nome:'Permanente',valor:0}, validade:10, imagem:'', dataCadastro:''
+    }));
+    component.only=true;
+    component.term='VASO';
+    expect(component.visible.map(p=>p.id)).toEqual([1]);
+    component.only=false;
+    component.sort=-1;
+    expect(component.visible.map(p=>p.id)).toEqual([2,1,0]);
+    expect(component.products.map(p=>p.id)).toEqual([0,1,2]);
+  });
 });

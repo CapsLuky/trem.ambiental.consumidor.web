@@ -1,57 +1,66 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Router } from '@angular/router';
+import { Impact, Goal, ProgramApi } from 'src/app/program';
+import { Plot } from 'src/app/chart';
+import { TokenService } from '../../../autenticacao/services/token.service';
+import { IProduto } from '../../../loja/models/IProduto';
 
-import { Subject } from 'rxjs';
-
-import { NzNotificationService } from 'ng-zorro-antd/notification';
-
-import { TokenService } from './../../../autenticacao/services/token.service';
-import { HomeService } from './../../services/home.service';
-
+interface Badge {
+  nome: string;
+  atual: number;
+  alvo: number;
+  unidade: string;
+}
 @Component({
-    selector: 'page-home',
-    templateUrl: './home.component.html',
-    styleUrls: ['./home.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'page-home',
+  templateUrl: './home.component.html',
+  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class HomeComponent implements OnInit, OnDestroy {
-
-  pontos = 0;
-  idUsuario = 0;
-
-  private _destroySubscribes$ = new Subject<void>();
-
-  constructor(private readonly _homeService: HomeService,
-              private readonly _notificao: NzNotificationService,
-              private readonly _tokenService: TokenService) {
-                const tokenModel = this._tokenService.buscarTokenModel();
-                this.idUsuario = Number(tokenModel.usuarioId);
-              }
-
-  ngOnInit(): void {
-    //this.buscarPontuacaoUsuario();
+export class HomeComponent {
+  api = inject(ProgramApi);
+  user = inject(TokenService).buscarTokenModel();
+  detail = inject(Router).url.startsWith('/impacto');
+  icons = ['Leaf', 'Sprout', 'TreePine', 'Trees', 'Award', 'Recycle', 'CalendarDays', 'Gift'];
+  data?: Impact;
+  badges: Badge[] = [];
+  offers: IProduto[] = [];
+  pending?: Impact['pedidos'][number];
+  monthly!: Plot;
+  distribution!: Plot;
+  error = false;
+  fmt = new Intl.NumberFormat('pt-BR');
+  async ngOnInit() {
+    if (Number(this.user.role[0]) !== 3) return;
+    try {
+      const [data, badges, offers] = await Promise.all([
+        this.api.request<Impact>('Impacto/meu'),
+        this.api.request<Badge[]>('Conquistas/minhas'),
+        this.detail ? [] : this.api.request<IProduto[]>('Catalogo/Produto/app'),
+      ]);
+      this.badges = badges;
+      this.pending = data.pedidos.find((o) => o.estado === 1);
+      this.offers = offers
+        .filter((p) => p.quantidadeEstoque > 0 && p.valorPontos <= data.objetivo.saldo)
+        .slice(0, 4);
+      const aggregate = (key: (a: Impact['atividades'][number]) => string): Plot => {
+        const sums = new Map<string, number>();
+        for (const item of [...data.atividades].reverse())
+          sums.set(key(item), (sums.get(key(item)) ?? 0) + item.kg);
+        return { labels: [...sums.keys()], values: [...sums.values()].map((v) => Number(v.toFixed(3))) };
+      };
+      this.monthly = aggregate((a) => a.data.slice(0, 7));
+      this.distribution = aggregate((a) => a.nome);
+      this.data = data;
+    } catch {
+      this.error = true;
+    }
   }
-
-  // buscarPontuacaoUsuario(){
-
-  //   this.pontuacaoFiltro = new PontuacaoFiltroModule(this.idUsuario);
-
-  //   this._homeService.BuscarPontuacao(this.pontuacaoFiltro)
-  //   .pipe(takeUntil(this._destroySubscribes$))
-  //   .subscribe((result) => {
-  //     if (result.success) {
-  //       this.pontos = result.payload;
-  //       if (result.messages.length > 0)
-  //             this._notificao.create(result.messages[0].tipo, result.messages[0].titulo, result.messages[0].mensagem);
-  //     } else {
-  //       this._notificao.error('ERRO', result.errors[0].mensagem, {nzDuration: 0});
-  //     }
-  //   });
-  // }
-
-  ngOnDestroy() {
-    this._destroySubscribes$.next();
-    this._destroySubscribes$.complete();
+  async remove() {
+    try {
+      this.data!.objetivo = await this.api.request<Goal>('Metas/atual', 'DELETE');
+    } catch {
+      this.error = true;
+    }
   }
-
 }
