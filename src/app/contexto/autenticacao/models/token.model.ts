@@ -1,5 +1,5 @@
 import { JwtHelperService } from '@auth0/angular-jwt';
-import * as moment from 'moment';
+import moment from 'moment';
 
 export class TokenModel {
   usuarioId!: string;

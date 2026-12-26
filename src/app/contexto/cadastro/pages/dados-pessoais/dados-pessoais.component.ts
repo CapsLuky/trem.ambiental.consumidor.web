@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -19,9 +19,11 @@ import { UsuarioCadastroModel } from './../../models/UsuarioCadastro.model';
 import { GeneroModel } from '../../models/Genero.model';
 
 @Component({
-  selector: 'page-dados-pessoais',
-  templateUrl: './dados-pessoais.component.html',
-  styleUrls: ['./dados-pessoais.component.scss']
+    selector: 'page-dados-pessoais',
+    templateUrl: './dados-pessoais.component.html',
+    styleUrls: ['./dados-pessoais.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DadosPessoaisComponent implements OnInit, OnDestroy, AfterViewInit {
 

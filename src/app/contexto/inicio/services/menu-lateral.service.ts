@@ -73,7 +73,7 @@ export class MenuLateralService {
   }
 
   clickLinkMenuSendEvent() {
-    this.subject.next();
+    this.subject.next(undefined);
   }
 
   clickLinkGetEvent() {

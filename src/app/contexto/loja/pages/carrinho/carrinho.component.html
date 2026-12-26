@@ -1,4 +1,5 @@
-<section *ngIf="carrinho !== null">
+@if (carrinho !== null) {
+<section>
   <article>
     <component-card-saldo></component-card-saldo>
   </article>
@@ -14,12 +15,10 @@
   </article>
 
   <article >
-    <ng-container *ngFor="let item of carrinho.items">
+    @for (item of carrinho.items; track item.idProduto) {
           <nz-card
             [nzActions]="[inputQtd, btnExcluir]"
-            onInputNumberAtualizarItem
             [nzLoading]="false"
-            [nzBorderless]="false"
             [nzHoverable]="false"
             [nzBodyStyle]="{'padding': '5px 15px 5px 15px'}"
           >
@@ -63,12 +62,13 @@
             </a>
           </ng-template>
 
-    </ng-container>
+    }
   </article>
 </section>
 
 
-<section  *ngIf="carrinho === null">
+} @else {
+<section>
   <article>
     <nz-card >
       <span style="margin-right: 15px;">Total do pedido:</span>
@@ -79,8 +79,8 @@
 
   <article>
     <nz-card
-      style="height: 186; width: 450px;"
-      [nzActions]="[inputQtd, btnExcluir]"onInputNumberAtualizarItem
+      style="max-width: 450px;"
+      [nzActions]="[inputQtd, btnExcluir]"
       [nzBodyStyle]="{'padding': '5px 15px 5px 15px'}"
       [nzCover]="coverTemplate">
   </nz-card>
@@ -108,3 +108,4 @@
 
   </article>
 </section>
+}

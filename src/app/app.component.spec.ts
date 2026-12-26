@@ -26,10 +26,8 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('web-consumidor');
   });
 
-  it('should render title', () => {
+  it('renders the router outlet', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement;
-    expect(compiled.querySelector('.content span').textContent).toContain('web-consumidor app is running!');
+    expect(fixture.nativeElement.querySelector('router-outlet')).toBeTruthy();
   });
 });

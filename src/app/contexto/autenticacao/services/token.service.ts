@@ -37,6 +37,7 @@ export class TokenService {
   }
 
   public logout(): void {
+    this.tokenModel = new TokenModel(null);
     localStorage.clear();
   }
 }

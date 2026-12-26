@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgForm } from '@angular/forms';
 import { Observable, Subject } from 'rxjs';
@@ -10,9 +10,11 @@ import { TrocaSenhaModel } from '../../models/troca-senha.model';
 
 
 @Component({
-  selector: 'ui-element-resetar-senha',
-  templateUrl: './resetar-senha.component.html',
-  styleUrls: ['./resetar-senha.component.scss']
+    selector: 'ui-element-resetar-senha',
+    templateUrl: './resetar-senha.component.html',
+    styleUrls: ['./resetar-senha.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ResetarSenhaComponent implements OnInit, OnDestroy {
 

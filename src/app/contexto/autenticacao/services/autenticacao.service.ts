@@ -38,7 +38,7 @@ export class AutenticacaoService {
   }
 
   public logout(): void {
-    localStorage.clear();
+    this._tokenService.logout();
   }
 
   public alterarSenha(senhaAtual: string, senhaNova: string): Observable<IRequestResult<boolean>> {

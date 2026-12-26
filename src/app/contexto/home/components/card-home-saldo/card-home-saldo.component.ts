@@ -1,14 +1,16 @@
 import { SaldoService } from './../../../../common/services/saldo.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { Subject } from 'rxjs';
 import { TokenService } from 'src/app/contexto/autenticacao/services/token.service';
 import { takeUntil, finalize } from 'rxjs/operators';
 
 @Component({
-  selector: 'component-card-home-saldo',
-  templateUrl: './card-home-saldo.component.html',
-  styleUrls: ['./card-home-saldo.component.scss']
+    selector: 'component-card-home-saldo',
+    templateUrl: './card-home-saldo.component.html',
+    styleUrls: ['./card-home-saldo.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CardHomeSaldoComponent implements OnInit {
 

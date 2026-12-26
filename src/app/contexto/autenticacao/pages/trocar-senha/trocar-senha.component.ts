@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Location } from '@angular/common';
 
@@ -8,9 +8,11 @@ import { takeUntil } from 'rxjs/operators';
 import { AutenticacaoService } from './../../services/autenticacao.service';
 
 @Component({
-  selector: 'app-trocar-senha',
-  templateUrl: './trocar-senha.component.html',
-  styleUrls: ['./trocar-senha.component.scss']
+    selector: 'app-trocar-senha',
+    templateUrl: './trocar-senha.component.html',
+    styleUrls: ['./trocar-senha.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TrocarSenhaComponent implements OnInit, OnDestroy {
   public senhaAtual!: string;

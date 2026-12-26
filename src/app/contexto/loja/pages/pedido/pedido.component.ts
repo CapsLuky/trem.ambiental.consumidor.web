@@ -1,6 +1,6 @@
 import { EStatusPedido } from './../../models/StatusPedido.enum';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { finalize, takeUntil } from 'rxjs/operators';
 
@@ -11,9 +11,11 @@ import { ISituacaoPedido } from '../../models/ISituacaoPedido';
 import { PedidoService } from '../../services/pedido.service';
 
 @Component({
-  selector: 'app-pedido',
-  templateUrl: './pedido.component.html',
-  styleUrls: ['./pedido.component.scss']
+    selector: 'app-pedido',
+    templateUrl: './pedido.component.html',
+    styleUrls: ['./pedido.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PedidoComponent implements OnInit, OnDestroy {
 

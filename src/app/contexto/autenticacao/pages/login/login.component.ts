@@ -1,5 +1,6 @@
+import { EMPTY } from 'rxjs';
 import { NgForm } from '@angular/forms';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { concatMap, takeUntil } from 'rxjs/operators';
@@ -9,9 +10,11 @@ import { AutenticacaoService } from './../../services/autenticacao.service';
 import { UsuarioOutputModel } from '../../models/usuarioOutput.model';
 
 @Component({
-  selector: 'page-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss']
+    selector: 'page-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LoginComponent implements OnInit, OnDestroy {
   public usuario: UsuarioOutputModel = new UsuarioOutputModel('','');
@@ -54,6 +57,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       if (!resultLogin.success) {
         this.mensagemError = resultLogin.errors[0].mensagem;
         this.processando = false;
+        return EMPTY;
       }
       return this.autenticacaoService.verificarPrimeiroCadastro(resultLogin.payload.id);
       }),

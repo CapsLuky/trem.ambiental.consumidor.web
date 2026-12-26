@@ -1,6 +1,6 @@
 import { tap } from 'rxjs/operators';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Component, OnInit, ViewChild, ɵConsole, OnDestroy } from '@angular/core';
+import { Component, OnInit, ViewChild, ɵConsole, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, NgForm, FormControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
 
@@ -8,9 +8,11 @@ import { UsuarioOutputModel } from '../../models/usuarioOutput.model';
 import { AutenticacaoService } from '../../services/autenticacao.service';
 
 @Component({
-  selector: 'app-recuperar-senha',
-  templateUrl: './recuperar-senha.component.html',
-  styleUrls: ['./recuperar-senha.component.scss']
+    selector: 'app-recuperar-senha',
+    templateUrl: './recuperar-senha.component.html',
+    styleUrls: ['./recuperar-senha.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RecuperarSenhaComponent implements OnInit, OnDestroy {
   public usuario: UsuarioOutputModel = new UsuarioOutputModel('','');

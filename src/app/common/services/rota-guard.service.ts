@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 
 import { AutenticacaoService } from './../../contexto/autenticacao/services/autenticacao.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class RotaGuardService implements CanActivate {
+export class RotaGuardService  {
 
   constructor(
     private readonly _router: Router,

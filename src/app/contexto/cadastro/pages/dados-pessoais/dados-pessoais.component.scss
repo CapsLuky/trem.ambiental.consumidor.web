@@ -1,4 +1,4 @@
-@import "cores.scss";
+@use "cores.scss" as *;
 
 section {
   max-width: 550px;

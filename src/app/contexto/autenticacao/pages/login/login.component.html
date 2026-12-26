@@ -1,7 +1,7 @@
 <div class="main">
 
   <figure>
-    <img title="Tren Ambiental" src="../../../../../assets/img/TrenLogo02.jpg" width="200px" >
+    <img title="Trem Ambiental" src="../../../../../assets/img/TrenLogo02.jpg" width="200px" >
   </figure>
 
   <!-- <header align="center" >Faça o login</header> -->
@@ -14,7 +14,8 @@
     <nz-form-item>
       <nz-form-label >Informe seu e-mail</nz-form-label>
       <nz-form-control nzErrorTip="Entre com seu e-mail" nzHasFeedback>
-        <nz-input-group nzPrefixIcon="mail">
+        <nz-input-wrapper>
+          <i nzInputPrefix nz-icon nzType="mail"></i>
           <input nz-input
             id="login-inputTextNome"
             required
@@ -23,14 +24,16 @@
             email
             placeholder="exemplo@email.com"
             [(ngModel)]="usuario.email" />
-        </nz-input-group>
+
+        </nz-input-wrapper>
       </nz-form-control>
     </nz-form-item>
 
     <nz-form-item>
       <nz-form-label >Senha</nz-form-label>
       <nz-form-control nzErrorTip="Digite sua senha" nzHasFeedback>
-        <nz-input-group nzPrefixIcon="lock" [nzSuffix]="suffixTemplate">
+        <nz-input-wrapper>
+          <i nzInputPrefix nz-icon nzType="lock"></i>
           <input nz-input
             id="login-inputTextSenha"
             name="senha"
@@ -39,10 +42,8 @@
             [(ngModel)]="usuario.senha"
             placeholder="Digite sua senha"
             required />
-        </nz-input-group>
-        <ng-template #suffixTemplate>
-          <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'" (click)="passwordVisible = !passwordVisible"></i>
-        </ng-template>
+          <i nzInputSuffix nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'" (click)="passwordVisible = !passwordVisible"></i>
+        </nz-input-wrapper>
       </nz-form-control>
     </nz-form-item>
 

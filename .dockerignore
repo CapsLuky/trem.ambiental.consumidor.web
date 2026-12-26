@@ -1,0 +1,9 @@
+.git
+.env*
+.angular
+node_modules
+dist
+coverage
+docs
+*.log
+report.*.json

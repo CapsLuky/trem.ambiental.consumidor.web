@@ -10,8 +10,7 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
 import { NzSelectModule } from 'ng-zorro-antd/select';
-import { NzNotificationModule } from 'ng-zorro-antd/notification';
-import { NgxMaskModule, IConfig } from 'ngx-mask';
+import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 
 import { DadosPessoaisComponent } from '../pages/dados-pessoais/dados-pessoais.component';
@@ -36,11 +35,10 @@ import { CpfPipe } from './../../../common/helper/cpf.pipe';
     NzFormModule,
     NzInputNumberModule,
     NzSelectModule,
-    NzNotificationModule,
-    NgxMaskModule.forRoot(),
+    NgxMaskDirective,
     NzSpinModule
   ],
-  providers: [
+  providers: [provideNgxMask(),
     CanDeactivateGuard
   ]
 })

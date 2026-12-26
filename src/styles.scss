@@ -1,6 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
-@import "./app/common/scss/cores";
-@import "./app/common/scss/tipografia.scss";
+@use "./app/common/scss/cores" as *;
+@use "./app/common/scss/tipografia.scss" as *;
 
 body, html {
   height: 100%;

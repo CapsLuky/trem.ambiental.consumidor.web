@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { isNullOrUndefined } from 'src/app/common/helper/util';
@@ -7,9 +7,11 @@ import { MenuModel } from 'src/app/contexto/inicio/model/menu.model';
 import { MenuLateralService } from 'src/app/contexto/inicio/services/menu-lateral.service';
 
 @Component({
-  selector: 'component-menu-lateral',
-  templateUrl: './menu-lateral.component.html',
-  styleUrls: ['./menu-lateral.component.scss']
+    selector: 'component-menu-lateral',
+    templateUrl: './menu-lateral.component.html',
+    styleUrls: ['./menu-lateral.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MenuLateralComponent implements OnInit {
 

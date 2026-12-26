@@ -1,14 +1,16 @@
 import { AutenticacaoService } from './../../../autenticacao/services/autenticacao.service';
 import { HomeService } from './../../services/home.service';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { pipe, Subject } from 'rxjs';
 import { finalize, takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'component-card-home-ranking',
-  templateUrl: './card-home-ranking.component.html',
-  styleUrls: ['./card-home-ranking.component.scss']
+    selector: 'component-card-home-ranking',
+    templateUrl: './card-home-ranking.component.html',
+    styleUrls: ['./card-home-ranking.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CardHomeRankingComponent implements OnInit, OnDestroy {
 

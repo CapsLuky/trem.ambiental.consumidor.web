@@ -1,253 +1,73 @@
-# 🌱 Trem Ambiental - Plataforma de Incentivo à Reciclagem
+# Trem Ambiental · Consumer portal
 
-<div align="center">
+Consumers review their point balance and ranking, browse rewards, manage a cart and track deliveries. Partners retain their own recycling history. First access uses an emailed reset link and a personal details form with a masked postal code.
 
-![Angular](https://img.shields.io/badge/Angular-12.2-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-4.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![RxJS](https://img.shields.io/badge/RxJS-6.6-B7178C?style=for-the-badge&logo=reactivex&logoColor=white)
-![Ant Design](https://img.shields.io/badge/Ant_Design-12.1-0170FE?style=for-the-badge&logo=ant-design&logoColor=white)
+## Local demo
 
-Uma plataforma web moderna que incentiva a reciclagem através de um sistema de pontuação gamificado, permitindo que usuários troquem seus pontos por produtos sustentáveis.
+Check out `trem.ambiental.api`, `trem.ambiental.operador.web` and `trem.ambiental.consumidor.web` in one parent directory. Use Docker Compose, a POSIX shell and OpenSSL.
 
-[Funcionalidades](#-funcionalidades) •
-[Arquitetura](#-arquitetura) •
-[Tecnologias](#-tecnologias) •
-[Instalação](#-instalação) •
-[API](#-integração-com-api)
-
-</div>
-
----
-
-## 📋 Sobre o Projeto
-
-O **Trem Ambiental** é uma aplicação web desenvolvida em Angular que promove a conscientização ambiental através da gamificação. Os usuários acumulam pontos ao realizar doações de materiais recicláveis e podem trocar esses pontos por produtos no catálogo da plataforma.
-
-### 🎯 Objetivo
-
-Criar um ecossistema digital que incentive práticas sustentáveis, conectando usuários engajados com a reciclagem a um sistema de recompensas tangível, promovendo assim um ciclo virtuoso de consumo consciente.
-
----
-
-## ✨ Funcionalidades
-
-### 🏪 Catálogo de Produtos
-- Visualização de produtos disponíveis para troca
-- Sistema de carrinho de compras
-- Filtros e busca de produtos
-- Detalhamento completo de cada item
-
-### 📊 Sistema de Pontuação
-- Acompanhamento em tempo real de pontos acumulados
-- Visualização de saldo disponível
-- Histórico detalhado de transações
-
-### 📈 Histórico e Rastreamento
-- Histórico completo de doações realizadas
-- Registro de pesagens com data e hora
-- Filtros por período (datas personalizadas)
-- Visualização de pontos ganhos por período
-
-### 🛒 Gestão de Pedidos
-- Sistema completo de carrinho
-- Histórico de pedidos realizados
-- Acompanhamento de status dos pedidos
-- Confirmação e finalização de compras
-
-### 🏆 Ranking de Usuários
-- Sistema de ranking mensal
-- Comparação com mês anterior
-- Visualização da posição no ranking
-- Incentivo à competição saudável
-
-### 👤 Gerenciamento de Perfil
-- Cadastro completo de usuários
-- Atualização de dados pessoais
-- Sistema de autenticação seguro (JWT)
-- Recuperação e alteração de senha
-
----
-
-## 🏗️ Arquitetura
-
-### Estrutura do Projeto
-
-O projeto segue uma arquitetura modular baseada em contextos de negócio, promovendo alta coesão e baixo acoplamento:
-
-```
-src/app/
-├── common/                          # Módulos compartilhados
-│   ├── components/                  # Componentes reutilizáveis
-│   │   ├── card-saldo/             # Exibição de saldo
-│   │   ├── menu-lateral/           # Navegação lateral
-│   │   └── menu-superior/          # Barra de navegação
-│   ├── services/                    # Serviços globais
-│   │   ├── handle-error.service    # Tratamento centralizado de erros
-│   │   ├── saldo.service           # Gerenciamento de saldo
-│   │   └── rota-guard.service      # Proteção de rotas
-│   ├── interfaces/                  # Contratos TypeScript
-│   ├── models/                      # Modelos de dados
-│   ├── enum/                        # Enumerações
-│   └── scss/                        # Estilos globais
-│
-└── contexto/                        # Módulos de contexto de negócio
-    ├── autenticacao/                # Autenticação e autorização
-    │   ├── services/
-    │   ├── models/
-    │   └── pages/
-    ├── home/                        # Dashboard principal
-    │   ├── components/
-    │   ├── services/
-    │   └── pages/
-    ├── loja/                        # Catálogo e carrinho
-    │   ├── services/
-    │   │   ├── prateleira.service  # Gestão de produtos
-    │   │   └── pedido.service      # Gestão de pedidos
-    │   └── pages/
-    ├── historico/                   # Histórico de reciclagem
-    │   ├── services/
-    │   └── pages/
-    └── cadastro/                    # Gestão de usuários
-        ├── services/
-        └── pages/
+```sh
+cd ../trem.ambiental.api
+./init-demo.sh
+docker compose up --build -d --wait
 ```
 
-### Padrões Arquiteturais
+Open [the consumer portal](http://localhost:4201) and use `consumidor@example.test` with `DEMO_CONSUMIDOR` from the API's private .env. The two Nginx services share product photos and proxy /api/ to the .NET 10 backend. The internal MySQL 8.4 database initializes demo records on first start. Credentials are hashed with BCrypt. All outbound demo mail stays in /mail inside the API container.
 
-#### 🎯 Separação por Contextos
-Cada módulo de contexto (`autenticacao`, `loja`, `historico`, etc.) é independente e possui sua própria estrutura de:
-- **Services**: Lógica de negócio e comunicação com API
-- **Models**: Tipagem forte com TypeScript
-- **Pages**: Componentes de página
-- **Routes**: Configuração de rotas lazy-loaded
+Start at 120 points. Reload Home after the operator credits 100 points. In Prateleira, choose the 150-point Garrafa térmica and confirm Fazer pedido. Check the 70-point balance and the Entregue status in Meus pedidos.
 
-#### 🔄 Lazy Loading
-Todos os módulos de contexto utilizam lazy loading para otimizar o carregamento inicial:
-```typescript
-{
-  path: 'loja',
-  loadChildren: () => import('./contexto/loja/modules/loja.module')
-    .then(module => module.LojaModule)
-}
+| Role | Demo account | Scope |
+| --- | --- | --- |
+| 1 | admin@example.test | Administration and all desk operations |
+| 2 | operador@example.test | Consumer registration, weighing and fulfillment |
+| 3 | consumidor@example.test | Own account, rewards, cart and orders |
+| 4 | parceiro@example.test | Partner features and existing API permissions |
+
+Only roles 1 and 2 may sign into the operator portal. Refer to the [API guide](../trem.ambiental.api/README.md) for the account variables, standalone backend settings and the status codes.
+
+## Development
+
+Use Node 22.23.2, Angular 22.3.4, CLI 22.3.2, CDK 22.3.5, NG-ZORRO 22.2.1, TypeScript 6.0.3, RxJS 7.8.2, zone.js 0.16.4 and @auth0/angular-jwt 5.2.0. The personal details module uses ngx-mask 22.3.2. Run these commands in this repository with the demo stack running.
+
+```sh
+npm ci
+npm run build -- --configuration production
+npm run test:ci
+npm start
 ```
 
-#### 🛡️ Guards e Interceptors
-- **RotaGuardService**: Proteção de rotas baseada em autenticação
-- **AuthInterceptor**: Injeção automática de tokens JWT
-- **ErroInterceptor**: Tratamento global de erros HTTP
-- **CanDeactivateGuard**: Prevenção de perda de dados
+The development server listens on port 4301. Its proxy targets the API on 8080 and product images on 4201. Karma uses Jasmine and ChromeHeadless. Set CHROME_BIN to a local Chromium executable if needed.
 
-#### 📡 Programação Reativa (RxJS)
-Uso extensivo de Observables para:
-- Requisições HTTP assíncronas
-- Gerenciamento de estado
-- Tratamento de erros com `catchError`
-- Transformação de dados com operadores (`map`, `pipe`)
+Feature modules, routes, page components and API services live under src/app/contexto. Shared navigation, helpers and guards live under src/app/common. The authentication service posts email and senha to /api/v1/Autenticacao/login. Requests to /api/ carry the JWT. Check success, payload, messages and errors. A false payload can indicate a rejected business operation. Keep API authorization independent of menu visibility.
 
----
+## Browser verification
 
-## 🛠️ Tecnologias
+Use a fresh disposable demo database. From the API directory run the following commands. The test changes data, checks balances and inventory through the UI, API and MySQL, and refreshes both galleries.
 
-### Core
-- **Angular 12.2** - Framework principal
-- **TypeScript 4.2** - Superset JavaScript com tipagem estática
-- **RxJS 6.6** - Programação reativa
-- **Angular Router** - Gerenciamento de rotas com lazy loading
-
-### UI/UX
-- **Ng-Zorro (Ant Design) 12.1** - Biblioteca de componentes UI
-- **SCSS/LESS** - Pré-processadores CSS
-- **Angular Animations** - Animações fluidas
-
-### Segurança e Autenticação
-- **@auth0/angular-jwt 5.0** - Gerenciamento de tokens JWT
-- **crypto-js 4.1** - Criptografia client-side
-
-### Utilitários
-- **Moment.js 2.29** - Manipulação de datas
-- **ngx-mask 12.0** - Máscaras de input (CPF, telefone, etc.)
-
-### Testes
-- **Jasmine 3.7** - Framework de testes
-- **Karma 6.3** - Test runner
-
-### Build e Desenvolvimento
-- **Angular CLI 12.2** - Ferramentas de desenvolvimento
-- **Webpack** - Bundler (via Angular CLI)
-
----
-
-### Formato de Resposta Padrão
-```typescript
-interface IRequestResult<T> {
-  data: T;
-  success: boolean;
-  messages: string[];
-}
+```sh
+npm ci --prefix tests
+(cd tests && npx playwright install chromium)
+npm --prefix tests run portfolio
 ```
 
----
+## Portfolio
 
-## 🔐 Segurança
+![Consumer · login](docs/portfolio/01-login.png)
 
-### Implementações de Segurança
+![Consumer · saldo](docs/portfolio/02-saldo.png)
 
-- **JWT Authentication**: Tokens armazenados localmente e enviados automaticamente via interceptor
-- **Route Guards**: Proteção de rotas sensíveis
-- **Criptografia**: Dados sensíveis criptografados com crypto-js
-- **HTTP Interceptors**: Tratamento centralizado de erros e autenticação
-- **Validação de Formulários**: Validações client-side com Angular Forms
+![Consumer · credito](docs/portfolio/03-credito.png)
 
----
+![Consumer · catalogo](docs/portfolio/04-catalogo.png)
 
-## 📱 Responsividade
+![Consumer · carrinho](docs/portfolio/05-carrinho.png)
 
-A aplicação é totalmente responsiva, utilizando:
-- Grid system do Ant Design
-- Media queries customizadas
-- Componentes adaptativos
-- Mobile-first approach
+![Consumer · resgate](docs/portfolio/06-resgate.png)
 
----
+![Consumer · historico](docs/portfolio/07-historico.png)
 
-## 🎨 Padrões de Código
+![Consumer · entregue](docs/portfolio/08-entregue.png)
 
-### Convenções
-- **Nomenclatura**: PascalCase para classes, camelCase para variáveis
-- **Estrutura de arquivos**: Organização por feature/contexto
-- **Tipagem**: TypeScript strict mode
-- **Interfaces**: Prefixo `I` para interfaces (ex: `IRequestResult`)
-- **Services**: Sufixo `.service.ts`
-- **Models**: Sufixo `.model.ts`
+![Consumer · saldo-final](docs/portfolio/09-saldo-final.png)
 
-### Boas Práticas Implementadas
-- ✅ Injeção de dependências
-- ✅ Programação reativa com RxJS
-- ✅ Tratamento centralizado de erros
-- ✅ Lazy loading de módulos
-- ✅ Componentização e reutilização
-- ✅ Separação de responsabilidades (SRP)
-- ✅ Tipagem forte com TypeScript
-
----
-
-## 📈 Performance
-
-### Otimizações Implementadas
-- **Lazy Loading**: Carregamento sob demanda de módulos
-- **OnPush Change Detection**: Onde aplicável
-- **Tree Shaking**: Remoção de código não utilizado
-- **AOT Compilation**: Compilação ahead-of-time em produção
-- **Bundle Optimization**: Configurações de build otimizadas
-
----
-
----
-
-## 📞 Contato
-
-Para mais informações sobre este projeto, entre em contato:
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lucianorodriguess/)
-
----
+[Desktop and mobile captures](docs/portfolio/)

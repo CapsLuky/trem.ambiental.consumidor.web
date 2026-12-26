@@ -1,6 +1,6 @@
 import { PesagemHistoricoFiltroModule } from './../../models/PesagemHistoricoFiltro.module';
 import { IPesagemHistorico } from './../../models/IPesagemHistorico';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { Subject } from 'rxjs';
@@ -10,9 +10,11 @@ import { AutenticacaoService } from '../../../autenticacao/services/autenticacao
 import { RecicladoService } from '../../services/reciclado.service';
 
 @Component({
-  selector: 'page-reciclado',
-  templateUrl: './reciclado.component.html',
-  styleUrls: ['./reciclado.component.scss']
+    selector: 'page-reciclado',
+    templateUrl: './reciclado.component.html',
+    styleUrls: ['./reciclado.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class RecicladoComponent implements OnInit, OnDestroy {
 

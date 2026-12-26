@@ -1,15 +1,17 @@
 import { Subject, Subscription } from 'rxjs';
 import { MenuLateralService } from 'src/app/contexto/inicio/services/menu-lateral.service';
 import { Router } from '@angular/router';
-import { Component, Input, Output, EventEmitter, OnDestroy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 
 import { AutenticacaoService } from './../../../contexto/autenticacao/services/autenticacao.service';
-import { takeUntil } from 'rxjs/internal/operators/takeUntil';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: 'component-menu-superior',
-  templateUrl: './menu-superior.component.html',
-  styleUrls: ['./menu-superior.component.scss']
+    selector: 'component-menu-superior',
+    templateUrl: './menu-superior.component.html',
+    styleUrls: ['./menu-superior.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class MenuSuperiorComponent implements OnDestroy {
   public usuarioLogado: string;

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { Subject } from 'rxjs';
 import { finalize, takeUntil } from 'rxjs/operators';
@@ -9,9 +9,11 @@ import { SaldoService } from './../../services/saldo.service';
 import { TokenService } from 'src/app/contexto/autenticacao/services/token.service';
 
 @Component({
-  selector: 'component-card-saldo',
-  templateUrl: './card-saldo.component.html',
-  styleUrls: ['./card-saldo.component.scss']
+    selector: 'component-card-saldo',
+    templateUrl: './card-saldo.component.html',
+    styleUrls: ['./card-saldo.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CardSaldoComponent implements OnInit, OnDestroy {
 

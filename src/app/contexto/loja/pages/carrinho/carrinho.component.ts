@@ -1,5 +1,5 @@
 import { Router } from '@angular/router';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { finalize, takeUntil } from 'rxjs/operators';
 
@@ -11,9 +11,11 @@ import { TokenService } from '../../../autenticacao/services/token.service';
 import { PedidoItemModel } from '../../models/PedidoItem.model';
 
 @Component({
-  selector: 'app-carrinho',
-  templateUrl: './carrinho.component.html',
-  styleUrls: ['./carrinho.component.scss']
+    selector: 'app-carrinho',
+    templateUrl: './carrinho.component.html',
+    styleUrls: ['./carrinho.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class CarrinhoComponent implements OnInit, OnDestroy {
 
@@ -84,6 +86,7 @@ export class CarrinhoComponent implements OnInit, OnDestroy {
       .subscribe((result) => {
         if (result.success) {
 
+          if (result.payload) this._notificao.success("Pedido confirmado", "Consulte a entrega em Meus pedidos.");
           this.buscarCarrinho();
 
           if (result.messages.length > 0)

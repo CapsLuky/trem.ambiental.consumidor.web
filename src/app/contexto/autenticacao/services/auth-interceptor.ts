@@ -13,7 +13,7 @@ export class HttpsRequestInterceptor  implements HttpInterceptor {
 
     const token = this._tokenService.buscarToken();
 
-    if (token) {
+    if (token && req.url.startsWith('/api/')) {
 
       const cloned = req.clone({
         headers: req.headers.set('content-type', 'application/json')

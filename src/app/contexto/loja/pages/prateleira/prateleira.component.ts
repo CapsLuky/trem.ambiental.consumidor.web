@@ -1,5 +1,5 @@
 import { Router } from '@angular/router';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { Subject } from 'rxjs';
 import { finalize, takeUntil } from 'rxjs/operators';
@@ -12,9 +12,11 @@ import { TokenService } from '../../../autenticacao/services/token.service';
 import { PrateleiraService } from '../../services/prateleira.service';
 
 @Component({
-  selector: 'app-prateleira',
-  templateUrl: './prateleira.component.html',
-  styleUrls: ['./prateleira.component.scss']
+    selector: 'app-prateleira',
+    templateUrl: './prateleira.component.html',
+    styleUrls: ['./prateleira.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PrateleiraComponent implements OnInit, OnDestroy {
 
