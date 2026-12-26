@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -32,6 +33,7 @@ export interface Impact {
 }
 @Injectable({ providedIn: 'root' })
 export class ProgramApi {
+  readonly i18n = useLanguage('common');
   private http = inject(HttpClient);
   async request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
     const response = await firstValueFrom(
@@ -42,7 +44,7 @@ export class ProgramApi {
       ),
     );
     if (!response.success || response.payload === false)
-      throw Error(response.errors?.[0]?.mensagem || 'Operação não concluída. Confira o saldo e o estoque.');
+      throw Error(response.errors?.[0]?.mensagem || this.i18n.t('Operação não concluída. Confira o saldo e o estoque.'));
     return response.payload;
   }
 }

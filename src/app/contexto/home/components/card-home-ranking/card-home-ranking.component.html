@@ -1,5 +1,5 @@
 <div class="panel">
-  <h2>Ranking mensal</h2>
-  <div class="line">Mês atual <b>{{pontosMesAtual > 0 ? pontosMesAtual + 'º lugar' : 'Sem posição'}}</b></div>
-  <div class="line">Mês anterior <b>{{pontosMesAnterior > 0 ? pontosMesAnterior + 'º lugar' : 'Sem posição'}}</b></div>
+  <h2>{{ i18n.t('Ranking mensal') }}</h2>
+  <div class="line">{{ i18n.t('Mês atual') }} <b>{{pontosMesAtual > 0 ? pontosMesAtual + i18n.t('º lugar') : i18n.t('Sem posição')}}</b></div>
+  <div class="line">{{ i18n.t('Mês anterior') }} <b>{{pontosMesAnterior > 0 ? pontosMesAnterior + i18n.t('º lugar') : i18n.t('Sem posição')}}</b></div>
 </div>

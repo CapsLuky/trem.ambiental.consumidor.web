@@ -1,3 +1,4 @@
+import { LanguageSelector } from 'src/app/language';
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -25,7 +26,7 @@ import { ResetarSenhaComponent } from './../pages/resetar-senha/resetar-senha.co
     RecuperarSenhaComponent,
     ResetarSenhaComponent
   ],
-  imports: [
+  imports: [LanguageSelector,
     RouterModule.forChild(AutenticacaoRoutes),
     CommonModule,
     FormsModule,

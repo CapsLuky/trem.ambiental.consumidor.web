@@ -1,4 +1,4 @@
 <div class="panel">
-  <h2>Saldo disponível</h2>
-  <strong class="metric">{{onPontosLoad ? 'Consultando…' : pontos + ' pontos'}}</strong>
+  <h2>{{ i18n.t('Saldo disponível') }}</h2>
+  <strong class="metric">{{onPontosLoad ? i18n.t('Consultando…') : i18n.points(pontos)}}</strong>
 </div>

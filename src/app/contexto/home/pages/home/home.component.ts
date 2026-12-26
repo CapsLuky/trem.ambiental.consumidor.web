@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Impact, Goal, ProgramApi } from 'src/app/program';
@@ -18,6 +19,7 @@ interface Badge {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class HomeComponent {
+  readonly i18n = useLanguage('achievements', () => this.ngOnInit());
   api = inject(ProgramApi);
   user = inject(TokenService).buscarTokenModel();
   detail = inject(Router).url.startsWith('/impacto');
@@ -29,7 +31,7 @@ export class HomeComponent {
   monthly!: Plot;
   distribution!: Plot;
   error = false;
-  fmt = new Intl.NumberFormat('pt-BR');
+  get fmt() { return this.i18n.numbers; }
   async ngOnInit() {
     if (Number(this.user.role[0]) !== 3) return;
     try {

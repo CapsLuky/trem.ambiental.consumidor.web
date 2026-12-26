@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Goal, ProgramApi } from 'src/app/program';
@@ -11,6 +12,7 @@ import { IProduto } from '../../models/IProduto';
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class PrateleiraComponent {
+  readonly i18n = useLanguage('rewards', () => this.refresh());
   api = inject(ProgramApi);
   router = inject(Router);
   route = inject(ActivatedRoute);
@@ -36,6 +38,11 @@ export class PrateleiraComponent {
       )
       .sort((a, b) => (this.sort ? (a.valorPontos - b.valorPontos) * this.sort : a.id - b.id));
   }
+  async refresh() {
+    const id = this.selected?.id;
+    await this.ngOnInit();
+    this.selected = this.products.find(p => p.id === id);
+  }
   async ngOnInit() {
     try {
       [this.goal, this.products] = await Promise.all([
@@ -44,7 +51,7 @@ export class PrateleiraComponent {
       ]);
       this.selected = this.products.find((p) => p.id === Number(this.route.snapshot.queryParams.produto));
     } catch {
-      this.message = 'Catálogo indisponível.';
+      this.message = this.i18n.t('Catálogo indisponível.');
     }
   }
   async save(p: IProduto, goal: boolean) {
@@ -60,7 +67,7 @@ export class PrateleiraComponent {
         });
       await this.router.navigateByUrl(goal ? '/home' : '/loja/carrinho');
     } catch {
-      this.message = 'Não foi possível concluir. Verifique o estoque e tente novamente.';
+      this.message = this.i18n.t('Não foi possível concluir. Verifique o estoque e tente novamente.');
     } finally {
       this.busy = false;
     }

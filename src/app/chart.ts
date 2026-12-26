@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Component, ElementRef, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import type { ECharts } from 'echarts/core';
 export interface Plot {
@@ -10,23 +11,24 @@ export interface Plot {
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div #canvas aria-hidden="true" style="height:238px"></div>
     <details>
-      <summary>Ver dados de {{ title }}</summary>
+      <summary>{{ i18n.t('Ver dados de') }} {{ title }}</summary>
       @for (label of data.labels; track $index) {
         <div class="line">
           {{ label }}
           <b
-            >{{ data.values[$index] }} {{ unit }}
+            >{{ i18n.number(data.values[$index]) }} {{ unit }}
             @if (data.previous) {
-              · anterior {{ data.previous[$index] }} {{ unit }}
+              {{ i18n.t('· anterior') }} {{ i18n.number(data.previous[$index]) }} {{ unit }}
             }
           </b>
         </div>
       } @empty {
-        Sem registros no período.
+        {{ i18n.t('Sem registros no período.') }}
       }
     </details>`,
 })
 export class Chart {
+  readonly i18n = useLanguage('common', () => this.mount());
   @ViewChild('canvas') canvas!: ElementRef<HTMLElement>;
   @Input({ required: true }) data!: Plot;
   @Input() title = '';
@@ -35,10 +37,17 @@ export class Chart {
   private graph?: ECharts;
   private resize?: ResizeObserver;
   private closed = false;
-  async ngAfterViewInit() {
+  ngAfterViewInit() {
+    void this.mount();
+  }
+  private async mount() {
     const core = await import('./echarts');
     if (this.closed) return;
-    this.graph = core.init(this.canvas.nativeElement);
+    this.resize?.disconnect();
+    this.graph?.dispose();
+    this.graph = core.init(this.canvas.nativeElement, undefined, {
+      locale: this.i18n.english ? 'EN' : 'PT-BR',
+    });
     this.resize = new ResizeObserver(() => this.graph?.resize());
     this.resize.observe(this.canvas.nativeElement);
     this.ngOnChanges();
@@ -51,13 +60,24 @@ export class Chart {
       {
         animation: false,
         color: ['#07865e', '#0e7490', '#bef264', '#eeaf52', '#5254a2', '#10b981', '#064e3b', '#85bdd1'],
-        tooltip: { trigger: pie ? 'item' : 'axis', confine: true, renderMode: 'richText' },
+        tooltip: {
+          valueFormatter: (value: unknown) => this.i18n.number(Number(value)),
+          trigger: pie ? 'item' : 'axis',
+          confine: true,
+          renderMode: 'richText',
+        },
         legend: pie || previous ? { bottom: 0, itemWidth: 12, itemHeight: 9, type: 'scroll' } : undefined,
         grid: { left: 44, right: 18, top: 16, bottom: previous ? 60 : 32 },
         xAxis: pie
           ? undefined
           : { type: 'category', data: labels, axisLabel: { hideOverlap: true }, axisTick: { show: false } },
-        yAxis: pie ? undefined : { type: 'value', splitLine: { lineStyle: { color: '#e5ece9' } } },
+        yAxis: pie
+          ? undefined
+          : {
+              type: 'value',
+              axisLabel: { formatter: (v: number) => this.i18n.number(v) },
+              splitLine: { lineStyle: { color: '#e5ece9' } },
+            },
         series: pie
           ? [
               {
@@ -72,7 +92,7 @@ export class Chart {
           : [
               {
                 type: this.kind,
-                name: 'Atual · ' + this.unit,
+                name: this.i18n.t('Atual · ') + this.unit,
                 data: values,
                 smooth: 0.22,
                 showSymbol: labels.length < 12,
@@ -84,7 +104,7 @@ export class Chart {
                 ? [
                     {
                       type: 'line',
-                      name: 'Anterior · ' + this.unit,
+                      name: this.i18n.t('Anterior · ') + this.unit,
                       data: previous,
                       showSymbol: false,
                       lineStyle: { type: 'dashed' },

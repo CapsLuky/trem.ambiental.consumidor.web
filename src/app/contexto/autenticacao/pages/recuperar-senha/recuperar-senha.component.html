@@ -1,12 +1,13 @@
+<ta-language class="auth" />
 <div class="main">
 
-  <img src="assets/marca.svg" alt="Trem Ambiental" width="200"><header align="center">Recuperar senha</header>
+  <img src="assets/marca.svg" alt="Trem Ambiental" width="200"><header align="center">{{ i18n.t('Recuperar senha') }}</header>
 
   <form #recuperarSenhaForm="ngForm" nz-form [nzLayout]="'vertical'">
 
     <nz-form-item>
-      <nz-form-label>Informe seu e-mail cadastrado</nz-form-label>
-      <nz-form-control nzErrorTip="Entre com seu e-mail" nzHasFeedback>
+      <nz-form-label>{{ i18n.t('Informe seu e-mail cadastrado') }}</nz-form-label>
+      <nz-form-control nzErrorTip="{{ i18n.t('Entre com seu e-mail') }}" nzHasFeedback>
         <nz-input-wrapper>
           <i nzInputPrefix nz-icon nzType="mail"></i>
           <input type="text"
@@ -15,7 +16,7 @@
                  required
                  name="email"
                  email
-                 placeholder="exemplo@email.com"
+                 placeholder="{{ i18n.t('exemplo@email.com') }}"
                  [(ngModel)]="usuario.email" />
 
         </nz-input-wrapper>
@@ -23,7 +24,7 @@
     </nz-form-item>
 
     <nz-form-item [ngClass]="{'erro': mensagemAlertaErro, 'sucesso': mensagemAlertaErro === false}" >
-      {{mensagemAlerta}}
+      {{ i18n.t(mensagemAlerta) }}
     </nz-form-item>
 
     <nz-form-item>
@@ -32,8 +33,8 @@
         [nzType]="'primary'"
         [disabled]="recuperarSenhaFormInvalido && recuperarSenhaForm.invalid"
         [nzLoading]="processando"
-        (click)="onSolicitarResetSenha(recuperarSenhaForm)">Recuperar</button>
-        <a class="login-form-forgot" (click)="onVoltarParaLogin()">Voltar para o login</a>
+        (click)="onSolicitarResetSenha(recuperarSenhaForm)">{{ i18n.t('Recuperar') }}</button>
+        <a class="login-form-forgot" (click)="onVoltarParaLogin()">{{ i18n.t('Voltar para o login') }}</a>
       </nz-form-control>
     </nz-form-item>
 

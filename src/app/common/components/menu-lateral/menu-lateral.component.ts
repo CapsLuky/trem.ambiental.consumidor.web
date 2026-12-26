@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Component, OnInit, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 
@@ -14,6 +15,7 @@ import { MenuLateralService } from 'src/app/contexto/inicio/services/menu-latera
     standalone: false
 })
 export class MenuLateralComponent implements OnInit {
+  readonly i18n = useLanguage('common');
 
   public links: MenuModel[];
 

@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Location } from '@angular/common';
@@ -15,11 +16,12 @@ import { AutenticacaoService } from './../../services/autenticacao.service';
     standalone: false
 })
 export class TrocarSenhaComponent implements OnInit, OnDestroy {
+  readonly i18n = useLanguage('authentication');
   public senhaAtual!: string;
   public novaSenha!: string;
   public confirmarNovaSenha!: string;
   public alertaConfirmarSenha = 'Confirme a senha nova';
-  public btnTexto = 'TROCAR SENHA';
+  public changed = false;
   public processando = false;
   public mensagemError!: string;
   public mensagemSucesso!: string;
@@ -43,8 +45,8 @@ export class TrocarSenhaComponent implements OnInit, OnDestroy {
 
   onClickTrocarSenha(trocarSenhaForm: NgForm): void {
 
-    if(this.btnTexto==='VOLTAR PARA O SITE'){
-      this.onVoltarParaTelaAnterior();
+    if (this.changed) {
+      return this.onVoltarParaTelaAnterior();
     }
 
     if (!trocarSenhaForm.valid) {
@@ -74,9 +76,9 @@ export class TrocarSenhaComponent implements OnInit, OnDestroy {
       if (result.success) {
         this.mensagemSucesso = 'Senha alterada com sucesso';
         this.mensagemError = '';
-        this.btnTexto = 'VOLTAR PARA O SITE'
+        this.changed = true;
       } else {
-        this.mensagemError = result.errors[0].mensagem;
+        this.mensagemError = this.i18n.notification(result.errors[0]);
         this.mensagemSucesso = '';
       }
 

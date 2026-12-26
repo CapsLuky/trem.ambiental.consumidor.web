@@ -1,21 +1,22 @@
+<ta-language class="auth" />
 <div class="main">
 
-  <img src="assets/marca.svg" alt="Trem Ambiental" width="200"><header align="center">Trocar senha</header>
-  <span class="mensagemErro">{{mensagemError}}</span>
-  <span class="mensagemSucesso">{{mensagemSucesso}}</span>
+  <img src="assets/marca.svg" alt="Trem Ambiental" width="200"><header align="center">{{ i18n.t('Trocar senha') }}</header>
+  <span class="mensagemErro">{{ i18n.t(mensagemError) }}</span>
+  <span class="mensagemSucesso">{{ i18n.t(mensagemSucesso) }}</span>
 
   <form #trocarSenhaForm="ngForm" [nzLayout]="'vertical'" nz-form >
 
     <nz-form-item>
-      <nz-form-label >Senha atual</nz-form-label>
-      <nz-form-control nzErrorTip="Digite a senha atual" nzHasFeedback>
+      <nz-form-label >{{ i18n.t('Senha atual') }}</nz-form-label>
+      <nz-form-control nzErrorTip="{{ i18n.t('Digite a senha atual') }}" nzHasFeedback>
         <nz-input-wrapper>
           <i nzInputPrefix nz-icon nzType="lock"></i>
           <input nz-input
                 name="password"
                 #senha="ngModel"
                 [type]="passwordVisible1 ? 'text' : 'password'"
-                placeholder="Senha atual"
+                placeholder="{{ i18n.t('Senha atual') }}"
                 [(ngModel)]="senhaAtual"
                 required />
           <i nzInputSuffix nz-icon [nzType]="passwordVisible1 ? 'eye-invisible' : 'eye'" (click)="passwordVisible1 = !passwordVisible1"></i>
@@ -24,15 +25,15 @@
     </nz-form-item>
 
     <nz-form-item>
-      <nz-form-label >Nova senha</nz-form-label>
-      <nz-form-control nzErrorTip="Digite a senha nova" nzHasFeedback>
+      <nz-form-label >{{ i18n.t('Nova senha') }}</nz-form-label>
+      <nz-form-control nzErrorTip="{{ i18n.t('Digite a senha nova') }}" nzHasFeedback>
         <nz-input-wrapper>
           <i nzInputPrefix nz-icon nzType="lock"></i>
           <input nz-input
                 name="novaSenha"
                 #senha="ngModel"
                 [type]="passwordVisible2 ? 'text' : 'password'"
-                placeholder="Nova senha"
+                placeholder="{{ i18n.t('Nova senha') }}"
                 [(ngModel)]="novaSenha"
                 required
                 pattern="[\s\S]{4,}" />
@@ -42,15 +43,15 @@
     </nz-form-item>
 
     <nz-form-item>
-      <nz-form-label >Repetir senha</nz-form-label>
-      <nz-form-control [nzErrorTip]="alertaConfirmarSenha" nzHasFeedback>
+      <nz-form-label >{{ i18n.t('Repetir senha') }}</nz-form-label>
+      <nz-form-control [nzErrorTip]="i18n.t(alertaConfirmarSenha)" nzHasFeedback>
         <nz-input-wrapper>
           <i nzInputPrefix nz-icon nzType="lock"></i>
           <input nz-input
                 name="confirmarNovaSenha"
                 #senha="ngModel"
                 [type]="passwordVisible3 ? 'text' : 'password'"
-                placeholder="Repetir a senha"
+                placeholder="{{ i18n.t('Repetir a senha') }}"
                 [(ngModel)]="confirmarNovaSenha"
                 required
                 pattern="[\s\S]{4,}" />
@@ -69,9 +70,9 @@
                 nzSize="large"
                 [nzLoading]="processando"
                 [disabled]="loginFormInvalido && trocarSenhaForm.invalid"
-                (click)="onClickTrocarSenha(trocarSenhaForm)">{{btnTexto}}
+                (click)="onClickTrocarSenha(trocarSenhaForm)">{{ i18n.t(changed ? 'VOLTAR PARA O SITE' : 'TROCAR SENHA') }}
         </button>
-        <a class="login-form-forgot" (click)="onVoltarParaTelaAnterior()">Voltar para tela anterior</a>
+        <a class="login-form-forgot" (click)="onVoltarParaTelaAnterior()">{{ i18n.t('Voltar para tela anterior') }}</a>
 
 
       </nz-form-control>

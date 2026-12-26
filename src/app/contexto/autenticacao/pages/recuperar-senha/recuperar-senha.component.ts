@@ -1,3 +1,4 @@
+import { useLanguage } from 'src/app/language';
 import { tap } from 'rxjs/operators';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Component, OnInit, ViewChild, ɵConsole, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
@@ -15,6 +16,7 @@ import { AutenticacaoService } from '../../services/autenticacao.service';
     standalone: false
 })
 export class RecuperarSenhaComponent implements OnInit, OnDestroy {
+  readonly i18n = useLanguage('authentication');
   public usuario: UsuarioOutputModel = new UsuarioOutputModel('','');
   public processando = false;
   public recuperarSenhaFormInvalido = false;

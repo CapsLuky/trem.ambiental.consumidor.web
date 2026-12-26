@@ -1,3 +1,4 @@
+import { LanguageSelector } from 'src/app/language';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -19,7 +20,7 @@ import { MenuLateralComponent } from '../../../common/components/menu-lateral/me
     MenuSuperiorComponent,
     MenuLateralComponent
   ],
-  imports: [
+  imports: [LanguageSelector,
     CommonModule,
     ContextoRotasModule,
     NzLayoutModule,
